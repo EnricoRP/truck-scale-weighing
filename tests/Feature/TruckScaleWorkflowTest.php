@@ -49,6 +49,10 @@ class TruckScaleWorkflowTest extends TestCase
 
     protected function createInMemoryTruckScaleSchema(): void
     {
+        if (config('database.default') !== 'sqlite') {
+            $this->fail('Refusing to run test schema creation outside sqlite :memory:. Current connection: ' . config('database.default'));
+        }
+
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
