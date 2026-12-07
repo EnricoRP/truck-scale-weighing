@@ -40,8 +40,8 @@ defineProps({
 const emit = defineEmits(['confirm', 'cancel', 'close']);
 
 const iconConfig = {
-    info: { icon: Info, bg: 'bg-indigo-100 text-indigo-600', btn: 'bg-indigo-600 hover:bg-indigo-700' },
-    success: { icon: CheckCircle2, bg: 'bg-emerald-100 text-emerald-600', btn: 'bg-emerald-600 hover:bg-emerald-700' },
+    info: { icon: Info, bg: 'bg-[#e8f6f8] text-[#17a2b8]', btn: 'bg-[#467fcf] hover:bg-[#316cbe]' },
+    success: { icon: CheckCircle2, bg: 'bg-[#f0f9e8] text-[#5eba00]', btn: 'bg-[#5eba00] hover:bg-[#4b9400]' },
     warning: { icon: AlertTriangle, bg: 'bg-amber-100 text-amber-600', btn: 'bg-amber-600 hover:bg-amber-700' },
     danger: { icon: XCircle, bg: 'bg-rose-100 text-rose-600', btn: 'bg-rose-600 hover:bg-rose-700' },
 };

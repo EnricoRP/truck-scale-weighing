@@ -87,7 +87,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 'flex w-full items-center justify-between rounded-lg border bg-white px-3.5 py-2 text-left text-sm shadow-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100',
                 invalid
                     ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                    : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-500/20',
+                    : 'border-slate-300 focus:border-[#17a2b8] focus:ring-[#17a2b8]/20',
             ]"
         >
             <span :class="selectedOption ? 'text-slate-900 font-medium truncate' : 'text-slate-400 truncate'">
@@ -115,7 +115,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                         v-model="query"
                         type="text"
                         placeholder="Ketik untuk mencari..."
-                        class="block w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        class="block w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
                     />
                 </div>
             </div>
@@ -133,7 +133,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     :class="[
                         'cursor-pointer px-3.5 py-2 text-sm transition-colors',
                         String(opt.value) === String(modelValue)
-                            ? 'bg-indigo-50 font-semibold text-indigo-700'
+                            ? 'bg-[#e8f6f8] font-semibold text-[#138496]'
                             : 'text-slate-700 hover:bg-slate-100',
                     ]"
                 >

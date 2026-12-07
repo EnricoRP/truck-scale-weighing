@@ -77,7 +77,7 @@ const exportExcel = () => {
                     <input type="date" v-model="dateStart" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
                     <span class="text-xs text-slate-400">s/d</span>
                     <input type="date" v-model="dateEnd" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
-                    <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-900">
+                    <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-[#467fcf] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#316cbe]">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
                     </button>
@@ -85,7 +85,7 @@ const exportExcel = () => {
             </template>
 
             <template #actions>
-                <button type="button" @click="exportExcel" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                <button type="button" @click="exportExcel" class="inline-flex items-center gap-1.5 rounded-lg bg-[#5eba00] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#4b9400]">
                     <Download class="h-4 w-4" />
                     <span>Export Excel</span>
                 </button>
@@ -110,11 +110,11 @@ const exportExcel = () => {
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="10" />
                     <tr v-for="(item, idx) in data.data" :key="item.id" class="hover:bg-slate-50/70">
                         <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-indigo-700 whitespace-nowrap">{{ item.TransactionID }}</td>
+                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
                         <td class="px-3 py-2.5 text-center font-bold text-slate-700">{{ item.Sequence }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Gross) }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-indigo-700">{{ formatKg(item.Nett) }}</td>
+                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496]">{{ formatKg(item.Nett) }}</td>
                         <td class="px-3 py-2.5 text-center">
                             <BadgeChip variant="amber">{{ item.EditReasonType || '-' }}</BadgeChip>
                         </td>

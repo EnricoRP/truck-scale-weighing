@@ -252,11 +252,11 @@ const handleSaveClick = () => {
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <!-- Left Form -->
             <div class="lg:col-span-6">
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
+                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm space-y-4">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for-id="TransactionID" value="ID Transaksi" />
-                            <TextInput id="TransactionID" v-model="transactionId" readonly class="font-mono font-bold text-indigo-700" />
+                            <TextInput id="TransactionID" v-model="transactionId" readonly class="font-mono font-bold text-[#138496]" />
                         </div>
                         <div>
                             <InputLabel for-id="TransactionDate" value="Tanggal" />
@@ -324,7 +324,7 @@ const handleSaveClick = () => {
                         </div>
                         <div class="rounded-xl bg-slate-50 p-3 border border-slate-200/70">
                             <span class="block text-[11px] font-bold uppercase text-slate-500">Berat Netto</span>
-                            <span class="mt-1 block font-mono text-lg font-extrabold text-indigo-700 tabular-nums">{{ formatKg(nett) }} KG</span>
+                            <span class="mt-1 block font-mono text-lg font-extrabold text-[#138496] tabular-nums">{{ formatKg(nett) }} KG</span>
                         </div>
                     </div>
 
@@ -349,6 +349,7 @@ const handleSaveClick = () => {
             <!-- Right: Live Scale + Open Trucks Table -->
             <div class="lg:col-span-6 space-y-5">
                 <ScaleMonitorCard
+                    variant="masuk"
                     :formatted-weight="formattedWeight"
                     :unit="weightUnit"
                     :is-stable="isStable"
@@ -359,11 +360,11 @@ const handleSaveClick = () => {
                     :mode="activeMode"
                 />
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white shadow-sm overflow-hidden">
+                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white shadow-sm overflow-hidden">
                     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
                         <div class="flex items-center gap-2">
-                            <Truck class="h-4 w-4 text-indigo-600" />
-                            <h2 class="text-sm font-bold text-slate-900">Data Truk Belum Timbang 2</h2>
+                            <Truck class="h-4 w-4 text-[#17a2b8]" />
+                            <h2 class="text-sm font-bold text-[#495057]">Data Truk Belum Timbang 2</h2>
                         </div>
                         <BadgeChip variant="amber">{{ openTransactions.length }} Open</BadgeChip>
                     </div>
@@ -388,10 +389,10 @@ const handleSaveClick = () => {
                                     @click="selectOpenRow(row)"
                                     :class="[
                                         'cursor-pointer transition-colors',
-                                        selectedRowId === row.TransactionID ? 'bg-indigo-50 font-semibold' : 'hover:bg-slate-50',
+                                        selectedRowId === row.TransactionID ? 'bg-[#e8f6f8] font-semibold' : 'hover:bg-slate-50',
                                     ]"
                                 >
-                                    <td class="px-3 py-2.5 font-mono text-indigo-700">{{ row.TransactionID }}</td>
+                                    <td class="px-3 py-2.5 font-mono text-[#138496]">{{ row.TransactionID }}</td>
                                     <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ row.TransactionDateFormatted }}</td>
                                     <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ row.TruckNo }}</td>
                                     <td class="px-3 py-2.5 text-slate-700 truncate max-w-[140px]">{{ row.CompanyName }}</td>

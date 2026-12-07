@@ -25,7 +25,7 @@ const onChange = (event) => {
         <select
             :value="modelValue"
             @change="onChange"
-            class="rounded-lg border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            class="rounded-lg border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
         >
             <option v-for="opt in options" :key="opt" :value="opt">{{ opt }}</option>
         </select>

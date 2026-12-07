@@ -183,11 +183,11 @@ const useLiveForTare = () => {
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div class="lg:col-span-7">
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
+                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm space-y-4">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <div>
                             <InputLabel value="ID Transaksi" />
-                            <TextInput v-model="transactionId" readonly class="font-mono font-bold text-indigo-700" />
+                            <TextInput v-model="transactionId" readonly class="font-mono font-bold text-[#138496]" />
                         </div>
                         <div>
                             <InputLabel value="Tanggal" />
@@ -225,20 +225,20 @@ const useLiveForTare = () => {
                         <div>
                             <div class="flex items-center justify-between">
                                 <InputLabel for-id="Gross" value="Berat 1 (Kg)" />
-                                <button type="button" @click="useLiveForGross" class="text-[11px] font-semibold text-indigo-600 hover:underline mb-1">Ambil PLC</button>
+                                <button type="button" @click="useLiveForGross" class="text-[11px] font-semibold text-[#17a2b8] hover:underline mb-1">Ambil PLC</button>
                             </div>
                             <TextInput id="Gross" type="number" step="0.1" v-model="gross" @input="recalcFromWeights" class="font-mono font-bold" />
                         </div>
                         <div>
                             <div class="flex items-center justify-between">
                                 <InputLabel for-id="Tare" value="Berat 2 (Kg)" />
-                                <button type="button" @click="useLiveForTare" class="text-[11px] font-semibold text-indigo-600 hover:underline mb-1">Ambil PLC</button>
+                                <button type="button" @click="useLiveForTare" class="text-[11px] font-semibold text-[#17a2b8] hover:underline mb-1">Ambil PLC</button>
                             </div>
                             <TextInput id="Tare" type="number" step="0.1" v-model="tare" @input="recalcFromWeights" class="font-mono font-bold" />
                         </div>
                         <div>
                             <InputLabel for-id="Nett" value="Berat Netto (Kg)" />
-                            <TextInput id="Nett" type="number" step="0.1" v-model="nett" @input="recalcFromNett" class="font-mono font-bold text-indigo-700" />
+                            <TextInput id="Nett" type="number" step="0.1" v-model="nett" @input="recalcFromNett" class="font-mono font-bold text-[#138496]" />
                         </div>
                     </div>
 
@@ -256,15 +256,15 @@ const useLiveForTare = () => {
                             type="button"
                             :disabled="isSaving"
                             @click="handleAction('weighing_note')"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-900 disabled:opacity-50"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#868e96] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#727b84] disabled:opacity-50"
                         >
                             <Save class="h-3.5 w-3.5" />
                             <span>Simpan Ket.</span>
                         </button>
-                        <PrimaryButton variant="emerald" :processing="isSaving" @click="handleAction('weighing1')">
+                        <PrimaryButton variant="success" :processing="isSaving" @click="handleAction('weighing1')">
                             <span>Timbang Masuk</span>
                         </PrimaryButton>
-                        <PrimaryButton variant="indigo" :processing="isSaving" @click="handleAction('weighing2')">
+                        <PrimaryButton variant="primary" :processing="isSaving" @click="handleAction('weighing2')">
                             <span>Timbang Keluar</span>
                         </PrimaryButton>
                     </div>
@@ -273,6 +273,7 @@ const useLiveForTare = () => {
 
             <div class="lg:col-span-5">
                 <ScaleMonitorCard
+                    variant="edit"
                     :formatted-weight="formattedWeight"
                     :unit="weightUnit"
                     :is-stable="isStable"

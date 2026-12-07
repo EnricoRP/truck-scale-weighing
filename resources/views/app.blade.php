@@ -11,7 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @inertiaHead
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+<body class="bg-[#f5f7fb] text-[#495057] antialiased selection:bg-[#17a2b8] selection:text-white">
     @inertia
 </body>
 </html>

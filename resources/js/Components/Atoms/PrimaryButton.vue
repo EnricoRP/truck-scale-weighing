@@ -14,14 +14,17 @@ defineProps({
     },
     variant: {
         type: String,
-        default: 'indigo', // 'indigo' | 'emerald' | 'cyan'
+        default: 'indigo', // 'indigo' | 'primary' | 'emerald' | 'success' | 'cyan' | 'gray'
     },
 });
 
 const variantClass = {
-    indigo: 'bg-indigo-600 hover:bg-indigo-700 focus-visible:ring-indigo-500 text-white shadow-sm shadow-indigo-600/20',
-    emerald: 'bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-500 text-white shadow-sm shadow-emerald-600/20',
-    cyan: 'bg-cyan-600 hover:bg-cyan-700 focus-visible:ring-cyan-500 text-white shadow-sm shadow-cyan-600/20',
+    indigo: 'bg-[#467fcf] hover:bg-[#316cbe] focus-visible:ring-[#467fcf] text-white shadow-sm',
+    primary: 'bg-[#467fcf] hover:bg-[#316cbe] focus-visible:ring-[#467fcf] text-white shadow-sm',
+    emerald: 'bg-[#5eba00] hover:bg-[#4b9400] focus-visible:ring-[#5eba00] text-white shadow-sm',
+    success: 'bg-[#5eba00] hover:bg-[#4b9400] focus-visible:ring-[#5eba00] text-white shadow-sm',
+    cyan: 'bg-[#17a2b8] hover:bg-[#138496] focus-visible:ring-[#17a2b8] text-white shadow-sm',
+    gray: 'bg-[#868e96] hover:bg-[#727b84] focus-visible:ring-[#868e96] text-white shadow-sm',
 };
 </script>
 

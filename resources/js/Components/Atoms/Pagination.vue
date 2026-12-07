@@ -29,7 +29,7 @@ const isNext = (label) => {
                 :class="[
                     'inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-colors',
                     link.active
-                        ? 'bg-indigo-600 text-white shadow-sm'
+                        ? 'bg-[#17a2b8] text-white shadow-sm'
                         : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100',
                 ]"
             >

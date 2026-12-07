@@ -81,7 +81,7 @@ const submit = () => {
                         v-model="form.CompanyAddress"
                         rows="3"
                         placeholder="Alamat lengkap perusahaan"
-                        class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
                     />
                     <InputError :message="form.errors.CompanyAddress" />
                 </div>

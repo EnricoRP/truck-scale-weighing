@@ -19,9 +19,9 @@ defineProps({
 </script>
 
 <template>
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white px-5 py-4 shadow-sm">
         <div>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">{{ title }}</h1>
+            <h1 class="text-xl font-bold tracking-tight text-[#495057]">{{ title }}</h1>
             <nav v-if="breadcrumbs && breadcrumbs.length > 0" aria-label="Breadcrumb" class="mt-1">
                 <ol class="flex flex-wrap items-center gap-1.5 text-xs">
                     <li
@@ -33,7 +33,7 @@ defineProps({
                         <Link
                             v-if="crumb.url && !crumb.active && index !== breadcrumbs.length - 1"
                             :href="crumb.url"
-                            class="font-medium text-indigo-600 hover:text-indigo-800 hover:underline"
+                            class="font-medium text-[#17a2b8] hover:text-[#138496] hover:underline"
                         >
                             {{ crumb.label }}
                         </Link>

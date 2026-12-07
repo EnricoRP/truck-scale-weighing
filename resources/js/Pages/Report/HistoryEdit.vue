@@ -75,7 +75,7 @@ const openHistoryDetail = async (txId) => {
                     <input type="date" v-model="dateStart" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
                     <span class="text-xs text-slate-400">s/d</span>
                     <input type="date" v-model="dateEnd" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
-                    <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-900">
+                    <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-[#467fcf] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#316cbe]">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
                     </button>
@@ -100,7 +100,7 @@ const openHistoryDetail = async (txId) => {
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="9" />
                     <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
                         <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-indigo-700 whitespace-nowrap">{{ item.TransactionID }}</td>
+                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
                         <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
                         <td class="px-3 py-2.5 text-center">
                             <BadgeChip variant="amber">{{ item.EditReasonType || '-' }}</BadgeChip>
@@ -108,12 +108,12 @@ const openHistoryDetail = async (txId) => {
                         <td class="px-3 py-2.5 text-slate-700">{{ item.EditReason || '-' }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Gross) }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-indigo-700">{{ formatKg(item.Nett) }}</td>
+                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496]">{{ formatKg(item.Nett) }}</td>
                         <td class="px-3 py-2.5 text-center">
                             <button
                                 type="button"
                                 @click="openHistoryDetail(item.TransactionID)"
-                                class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                                class="inline-flex items-center gap-1 rounded-md border border-[#17a2b8]/30 bg-[#e8f6f8] px-2.5 py-1 text-xs font-semibold text-[#138496] hover:bg-[#d3eef2]"
                             >
                                 <History class="h-3.5 w-3.5" />
                                 <span>Lihat Snapshot</span>

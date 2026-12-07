@@ -40,11 +40,11 @@ defineProps({
             </template>
         </PageHeader>
 
-        <div class="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <div class="rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm">
             <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">ID Perusahaan</dt>
-                    <dd class="mt-1 text-sm font-bold text-indigo-700">{{ company.CompanyID }}</dd>
+                    <dd class="mt-1 text-sm font-bold text-[#138496]">{{ company.CompanyID }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama Perusahaan</dt>

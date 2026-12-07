@@ -141,7 +141,7 @@ const exportExcel = () => {
                 <button
                     type="button"
                     @click="exportExcel"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#5eba00] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#4b9400]"
                 >
                     <Download class="h-4 w-4" />
                     <span>Export Excel</span>
@@ -166,7 +166,7 @@ const exportExcel = () => {
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="9" />
                     <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
                         <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-indigo-700 whitespace-nowrap">{{ item.TransactionID }}</td>
+                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
                         <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
                         <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
                         <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.CompanyName || '-' }}</td>

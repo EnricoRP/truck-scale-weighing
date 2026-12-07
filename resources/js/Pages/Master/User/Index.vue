@@ -87,7 +87,7 @@ const confirmReset = () => {
             <template #actions>
                 <Link
                     :href="route('user.create')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#467fcf] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#316cbe]"
                 >
                     <Plus class="h-4 w-4" />
                     <span>Tambah User</span>

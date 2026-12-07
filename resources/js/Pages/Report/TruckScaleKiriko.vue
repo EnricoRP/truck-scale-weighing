@@ -46,13 +46,13 @@ const downloadKiriko = () => {
             ]"
         />
 
-        <div class="max-w-xl rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <div class="max-w-xl rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm">
             <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0f9e8] text-[#5eba00]">
                     <FileSpreadsheet class="h-5 w-5" />
                 </div>
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900">Export Laporan Harian KIRIKO</h2>
+                    <h2 class="text-sm font-bold text-[#495057]">Export Laporan Harian KIRIKO</h2>
                     <p class="text-xs text-slate-500">Pilih tanggal periode laporan yang ingin diunduh.</p>
                 </div>
             </div>
@@ -65,12 +65,12 @@ const downloadKiriko = () => {
                         type="date"
                         v-model="dateOutEnd"
                         required
-                        class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
                     />
                 </div>
                 <button
                     type="submit"
-                    class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                    class="inline-flex items-center gap-2 rounded-lg bg-[#5eba00] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#4b9400]"
                 >
                     <Download class="h-4 w-4" />
                     <span>Download Excel</span>

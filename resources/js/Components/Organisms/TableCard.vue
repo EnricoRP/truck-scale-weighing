@@ -81,13 +81,13 @@ const handlePerPageChange = (val) => {
 </script>
 
 <template>
-    <div class="rounded-xl border border-slate-200/80 bg-white shadow-sm">
+    <div class="rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div class="flex flex-wrap items-center gap-2.5">
-                <h2 v-if="title" class="text-base font-bold text-slate-900">{{ title }}</h2>
+                <h2 v-if="title" class="text-base font-bold text-[#495057]">{{ title }}</h2>
                 <span
                     v-if="computedTotal !== null"
-                    class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200"
+                    class="inline-flex items-center rounded-full bg-[#e8f6f8] px-2.5 py-0.5 text-xs font-semibold text-[#138496] ring-1 ring-inset ring-[#17a2b8]/30"
                 >
                     Total: {{ computedTotal }} {{ totalLabel }}
                 </span>
@@ -113,7 +113,7 @@ const handlePerPageChange = (val) => {
                 class="absolute inset-0 z-10 flex items-center justify-center bg-white/75 backdrop-blur-xs"
             >
                 <div class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
-                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#17a2b8] border-t-transparent" />
                     <span>Memuat data...</span>
                 </div>
             </div>

@@ -170,24 +170,24 @@ const submitReasonAction = async () => {
                     <input
                         type="date"
                         v-model="dateStart"
-                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
                     />
                     <span class="text-xs text-slate-400">s/d</span>
                     <input
                         type="date"
                         v-model="dateEnd"
-                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
                     />
                     <input
                         type="text"
                         v-model="truckNo"
                         @input="truckNo = truckNo.toUpperCase()"
                         placeholder="No. Polisi"
-                        class="w-32 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs uppercase text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        class="w-32 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs uppercase text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
                     />
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-900"
+                        class="inline-flex items-center gap-1 rounded-lg bg-[#5eba00] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4b9400]"
                     >
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
@@ -221,11 +221,11 @@ const submitReasonAction = async () => {
                         @click="selectedId = item.TransactionID"
                         :class="[
                             'cursor-pointer transition-colors',
-                            selectedId === item.TransactionID ? 'bg-indigo-50 ring-1 ring-inset ring-indigo-300' : 'hover:bg-slate-50',
+                            selectedId === item.TransactionID ? 'bg-[#e8f6f8] ring-1 ring-inset ring-[#17a2b8]' : 'hover:bg-slate-50',
                         ]"
                     >
                         <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-indigo-700 whitespace-nowrap">{{ item.TransactionID }}</td>
+                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
                         <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
                         <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDateOut }}</td>
                         <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
@@ -240,7 +240,7 @@ const submitReasonAction = async () => {
                         <td class="px-3 py-2.5 text-slate-600 max-w-[140px] truncate">{{ item.Remark1 || '-' }}</td>
                         <td class="px-3 py-2.5 text-right font-mono text-slate-800 whitespace-nowrap">{{ formatKgInt(item.Gross) }}</td>
                         <td class="px-3 py-2.5 text-right font-mono text-slate-800 whitespace-nowrap">{{ formatKgInt(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-indigo-700 whitespace-nowrap">{{ formatKgInt(item.Nett) }}</td>
+                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496] whitespace-nowrap">{{ formatKgInt(item.Nett) }}</td>
                         <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ item.user_add_name || '-' }}</td>
                         <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ item.user_edit_name || '-' }}</td>
                     </tr>
@@ -253,7 +253,7 @@ const submitReasonAction = async () => {
             <template v-if="isAdminOrSuper">
                 <Link
                     :href="route('weighing.create')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#467fcf] px-4 py-2 text-xs font-semibold text-white hover:bg-[#316cbe]"
                 >
                     <Plus class="h-4 w-4" />
                     <span>Tambah</span>
@@ -279,7 +279,7 @@ const submitReasonAction = async () => {
             <button
                 type="button"
                 @click="openReasonDialog('print')"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600 px-4 py-2 text-xs font-semibold text-white hover:bg-cyan-700"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-[#17a2b8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#138496]"
             >
                 <Printer class="h-4 w-4" />
                 <span>Cetak</span>
@@ -313,7 +313,7 @@ const submitReasonAction = async () => {
                     v-model="reasonModal.reason"
                     type="text"
                     placeholder="Masukkan alasan..."
-                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
                 />
             </div>
         </ConfirmDialog>

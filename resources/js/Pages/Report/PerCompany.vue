@@ -74,7 +74,7 @@ const exportExcel = () => {
         />
 
         <!-- Filter Panel -->
-        <div class="mb-5 rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
+        <div class="mb-5 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-5 shadow-sm">
             <form @submit.prevent="applyFilter" class="grid grid-cols-1 gap-4 md:grid-cols-12 items-end">
                 <div class="md:col-span-5">
                     <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Pilih Perusahaan (Ctrl+Klik untuk multi)</label>
@@ -82,7 +82,7 @@ const exportExcel = () => {
                         v-model="selectedCompanies"
                         multiple
                         size="3"
-                        class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none"
+                        class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:outline-none"
                     >
                         <option v-for="c in companies" :key="c.value" :value="c.value">{{ c.label }}</option>
                     </select>
@@ -96,11 +96,11 @@ const exportExcel = () => {
                     <input type="date" v-model="dateEnd" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
                 </div>
                 <div class="md:col-span-3 flex gap-2">
-                    <button type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
+                    <button type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#467fcf] px-3 py-2 text-xs font-semibold text-white hover:bg-[#316cbe]">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
                     </button>
-                    <button type="button" @click="exportExcel" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                    <button type="button" @click="exportExcel" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#5eba00] px-3 py-2 text-xs font-semibold text-white hover:bg-[#4b9400]">
                         <Download class="h-3.5 w-3.5" />
                         <span>Excel</span>
                     </button>
@@ -140,7 +140,7 @@ const exportExcel = () => {
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="10" />
                     <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
                         <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-indigo-700 whitespace-nowrap">{{ item.TransactionID }}</td>
+                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
                         <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
                         <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDateOut }}</td>
                         <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
@@ -148,7 +148,7 @@ const exportExcel = () => {
                         <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.MaterialName || '[deleted]' }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Gross) }}</td>
                         <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-indigo-700">{{ formatKg(item.Nett) }}</td>
+                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496]">{{ formatKg(item.Nett) }}</td>
                     </tr>
                 </tbody>
             </table>

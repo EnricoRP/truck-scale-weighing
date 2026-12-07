@@ -81,7 +81,7 @@ const submit = () => {
             </template>
         </PageHeader>
 
-        <div v-if="nodeMessage" class="mb-4 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-800">
+        <div v-if="nodeMessage" class="mb-4 rounded-xl border border-[#17a2b8]/30 bg-[#e8f6f8] px-4 py-3 text-xs font-medium text-[#0f6b7a]">
             {{ nodeMessage }}
         </div>
 
@@ -95,7 +95,7 @@ const submit = () => {
                 <!-- Host Section -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Server class="h-4 w-4 text-indigo-600" />
+                        <Server class="h-4 w-4 text-[#467fcf]" />
                         <h3 class="text-sm font-bold text-slate-800">Host PLC</h3>
                         <BadgeChip variant="slate">hosts #{{ host.id }}</BadgeChip>
                     </div>
@@ -122,7 +122,7 @@ const submit = () => {
                 <!-- HostLine Section -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Cpu class="h-4 w-4 text-cyan-600" />
+                        <Cpu class="h-4 w-4 text-[#17a2b8]" />
                         <h3 class="text-sm font-bold text-slate-800">Line & Alamat DM</h3>
                         <BadgeChip variant="slate">hostlines #{{ hostLine.id }}</BadgeChip>
                     </div>
