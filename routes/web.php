@@ -6,6 +6,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HostController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScaleCommunicationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WeighingAdjustmentController;
@@ -89,5 +90,33 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', [HostController::class, 'index'])->name('host');
         Route::post('/', [HostController::class, 'store'])->name('host.store');
         Route::post('/service-action', [HostController::class, 'serviceAction'])->name('host.serviceAction');
+    });
+
+    // Receipt Printing (Semua Level)
+    Route::post('/print', [ReportController::class, 'printReceipt'])->name('report.print');
+
+    // Reports & Excel Exports (Superadmin & Admin)
+    Route::middleware(['role:1,2'])->group(function () {
+        Route::get('/report-daily', [ReportController::class, 'daily'])->name('report.daily');
+        Route::post('/export-excel', [ReportController::class, 'exportExcel'])->name('report.exportExcel');
+
+        Route::get('/report-truckscale-kiriko', [ReportController::class, 'truckScaleKiriko'])->name('report.truckScaleKiriko');
+        Route::post('/export-excel-ts-kiriko', [ReportController::class, 'exportTruckScaleKiriko'])->name('report.exportTruckScaleKiriko');
+
+        Route::prefix('report-weighing-1')->group(function () {
+            Route::get('/', [ReportController::class, 'weighingOne'])->name('report.weighing1');
+            Route::get('/refresh', [ReportController::class, 'weighingOneRefresh'])->name('report.weighing1refresh');
+            Route::post('/edit', [ReportController::class, 'weighingOneEdit'])->name('report.weighing1edit');
+            Route::post('/store', [ReportController::class, 'weighingOneStore'])->name('report.weighing1store');
+        });
+
+        Route::match(['get', 'post'], '/report-per-company', [ReportController::class, 'perCompany'])->name('report.percompany');
+        Route::match(['get', 'post'], '/report-per-material', [ReportController::class, 'perMaterial'])->name('report.permaterial');
+        Route::match(['get', 'post'], '/report-edit-transaction', [ReportController::class, 'editTransaction'])->name('report.editTransaction');
+
+        Route::prefix('report-history-edit')->group(function () {
+            Route::get('/', [ReportController::class, 'historyEdit'])->name('report.historyEdit');
+            Route::post('/get-data-history', [ReportController::class, 'getDataHistory'])->name('report.getDataHistory');
+        });
     });
 });
