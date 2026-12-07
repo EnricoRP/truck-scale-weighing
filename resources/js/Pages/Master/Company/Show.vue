@@ -1,7 +1,9 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Pencil } from 'lucide-vue-next';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
 import PageHeader from '@/Components/Molecules/PageHeader.vue';
 
 defineProps({
@@ -23,62 +25,56 @@ defineProps({
             ]"
         >
             <template #actions>
-                <Link
-                    :href="route('company.create', company.CompanyID)"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-600"
-                >
+                <AppButton :href="route('company.create', company.CompanyID)" variant="warning" size="sm">
                     <Pencil class="h-3.5 w-3.5" />
                     <span>Edit</span>
-                </Link>
-                <Link
-                    :href="route('company')"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
+                </AppButton>
+                <AppButton :href="route('company')" variant="outline" size="sm">
                     <ArrowLeft class="h-3.5 w-3.5" />
                     <span>Kembali</span>
-                </Link>
+                </AppButton>
             </template>
         </PageHeader>
 
-        <div class="rounded-md border border-slate-200 bg-white p-6 shadow-2xs">
+        <BaseCard>
             <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">ID Perusahaan</dt>
-                    <dd class="mt-1 text-sm font-bold text-[#138496]">{{ company.CompanyID }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">ID Perusahaan</dt>
+                    <dd class="mt-1"><CodeBadge>{{ company.CompanyID }}</CodeBadge></dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama Perusahaan</dt>
-                    <dd class="mt-1 text-sm font-semibold text-slate-900">{{ company.CompanyName }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Nama Perusahaan</dt>
+                    <dd class="mt-1 text-sm font-semibold text-ink-strong">{{ company.CompanyName }}</dd>
                 </div>
                 <div class="sm:col-span-2">
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Alamat</dt>
-                    <dd class="mt-1 text-sm text-slate-700">{{ company.CompanyAddress || '-' }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Alamat</dt>
+                    <dd class="mt-1 text-sm text-ink">{{ company.CompanyAddress || '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Kota</dt>
-                    <dd class="mt-1 text-sm text-slate-700">{{ company.CompanyCity || '-' }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Kota</dt>
+                    <dd class="mt-1 text-sm text-ink">{{ company.CompanyCity || '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Negara</dt>
-                    <dd class="mt-1 text-sm text-slate-700">{{ company.CompanyCountry || '-' }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Negara</dt>
+                    <dd class="mt-1 text-sm text-ink">{{ company.CompanyCountry || '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Inisial</dt>
-                    <dd class="mt-1 text-sm text-slate-700">{{ company.CompanyInitial || '-' }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Inisial</dt>
+                    <dd class="mt-1 text-sm text-ink">{{ company.CompanyInitial || '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Keterangan</dt>
-                    <dd class="mt-1 text-sm text-slate-700">{{ company.Remark || '-' }}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Keterangan</dt>
+                    <dd class="mt-1 text-sm text-ink">{{ company.Remark || '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Dibuat Oleh</dt>
-                    <dd class="mt-1 text-xs text-slate-600">{{ company.user_add_name || '-' }} ({{ company.dtRecord || '-' }})</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Dibuat Oleh</dt>
+                    <dd class="mt-1 text-xs text-ink-muted">{{ company.user_add_name || '-' }} ({{ company.dtRecord || '-' }})</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Diubah Oleh</dt>
-                    <dd class="mt-1 text-xs text-slate-600">{{ company.user_edit_name || '-' }} ({{ company.dtModified || '-' }})</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Diubah Oleh</dt>
+                    <dd class="mt-1 text-xs text-ink-muted">{{ company.user_edit_name || '-' }} ({{ company.dtModified || '-' }})</dd>
                 </div>
             </dl>
-        </div>
+        </BaseCard>
     </AuthenticatedLayout>
 </template>

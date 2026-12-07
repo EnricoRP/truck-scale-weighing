@@ -95,7 +95,7 @@ const submit = async () => {
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div>
                     <InputLabel value="ID Transaksi" />
-                    <TextInput model-value="AUTO" readonly class="font-mono font-bold text-[#138496]" />
+                    <TextInput model-value="AUTO" readonly class="font-mono font-bold text-brand-ink" />
                 </div>
                 <div>
                     <InputLabel for-id="TransactionDate" value="Tanggal (dd-mm-yyyy)" required />
@@ -134,7 +134,7 @@ const submit = async () => {
                 </div>
                 <div>
                     <InputLabel value="Berat Netto (Kg)" />
-                    <TextInput :model-value="nett" readonly class="font-mono font-bold text-[#138496]" />
+                    <TextInput :model-value="nett" readonly class="font-mono font-bold text-brand-ink" />
                 </div>
             </div>
         </FormCard>

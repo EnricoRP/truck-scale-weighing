@@ -4,12 +4,14 @@ import { useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { Server, Cpu, RefreshCw } from 'lucide-vue-next';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import FormCard from '@/Components/Organisms/FormCard.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
+import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import InputError from '@/Components/Atoms/InputError.vue';
 import InputLabel from '@/Components/Atoms/InputLabel.vue';
 import TextInput from '@/Components/Atoms/TextInput.vue';
-import InputError from '@/Components/Atoms/InputError.vue';
-import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import AlertBanner from '@/Components/Molecules/AlertBanner.vue';
+import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import FormCard from '@/Components/Organisms/FormCard.vue';
 
 const props = defineProps({
     host: {
@@ -69,21 +71,21 @@ const submit = () => {
             ]"
         >
             <template #actions>
-                <button
-                    type="button"
+                <AppButton
+                    variant="outline"
+                    size="sm"
                     :disabled="checkingNode"
                     @click="triggerNodeAction('status')"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                     <RefreshCw class="h-3.5 w-3.5" :class="{ 'animate-spin': checkingNode }" />
                     <span>Cek Status Service</span>
-                </button>
+                </AppButton>
             </template>
         </PageHeader>
 
-        <div v-if="nodeMessage" class="mb-4 rounded-xl border border-[#17a2b8]/30 bg-[#e8f6f8] px-4 py-3 text-xs font-medium text-[#0f6b7a]">
+        <AlertBanner v-if="nodeMessage" variant="info" class="mb-4">
             {{ nodeMessage }}
-        </div>
+        </AlertBanner>
 
         <FormCard
             title="Pengaturan Host & Read Point PLC"
@@ -94,9 +96,9 @@ const submit = () => {
             <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                 <!-- Host Section -->
                 <div class="space-y-4">
-                    <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Server class="h-4 w-4 text-[#467fcf]" />
-                        <h3 class="text-sm font-bold text-slate-800">Host PLC</h3>
+                    <div class="flex items-center gap-2 border-b border-line pb-2">
+                        <Server class="h-4 w-4 text-primary" />
+                        <h3 class="text-sm font-bold text-ink">Host PLC</h3>
                         <BadgeChip variant="slate">hosts #{{ host.id }}</BadgeChip>
                     </div>
 
@@ -121,9 +123,9 @@ const submit = () => {
 
                 <!-- HostLine Section -->
                 <div class="space-y-4">
-                    <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Cpu class="h-4 w-4 text-[#17a2b8]" />
-                        <h3 class="text-sm font-bold text-slate-800">Line & Alamat DM</h3>
+                    <div class="flex items-center gap-2 border-b border-line pb-2">
+                        <Cpu class="h-4 w-4 text-brand" />
+                        <h3 class="text-sm font-bold text-ink">Line & Alamat DM</h3>
                         <BadgeChip variant="slate">hostlines #{{ hostLine.id }}</BadgeChip>
                     </div>
 

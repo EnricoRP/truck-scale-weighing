@@ -3,12 +3,16 @@ import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import TableCard from '@/Components/Organisms/TableCard.vue';
-import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
+import TextInput from '@/Components/Atoms/TextInput.vue';
+import ModalDialog from '@/Components/Molecules/ModalDialog.vue';
+import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import TableCard from '@/Components/Organisms/TableCard.vue';
 import { formatKg } from '@/Utils/numberFormat';
-import { Search, History, X } from 'lucide-vue-next';
+import { Search, History } from 'lucide-vue-next';
 
 const props = defineProps({
     title: { type: String, required: true },
@@ -72,100 +76,90 @@ const openHistoryDetail = async (txId) => {
         >
             <template #filters>
                 <form @submit.prevent="applyFilter" class="flex flex-wrap items-center gap-2">
-                    <input type="date" v-model="dateStart" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
-                    <span class="text-xs text-slate-400">s/d</span>
-                    <input type="date" v-model="dateEnd" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
-                    <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-[#467fcf] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#316cbe]">
+                    <TextInput type="date" v-model="dateStart" control-size="sm" class="w-auto" />
+                    <span class="text-xs text-ink-subtle">s/d</span>
+                    <TextInput type="date" v-model="dateEnd" control-size="sm" class="w-auto" />
+                    <AppButton type="submit" variant="primary" size="sm">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
-                    </button>
+                    </AppButton>
                 </form>
             </template>
 
-            <table class="min-w-full divide-y divide-slate-200 text-xs">
-                <thead class="bg-slate-50">
+            <table class="ts-table">
+                <thead>
                     <tr>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">No</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">ID Transaksi</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">No Polisi</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Tipe Perubahan</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Alasan Terakhir</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Gross</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Tare</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Nett</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Detail History</th>
+                        <th class="text-center">No</th>
+                        <th class="text-center">ID Transaksi</th>
+                        <th class="text-left">No Polisi</th>
+                        <th class="text-center">Tipe Perubahan</th>
+                        <th class="text-left">Alasan Terakhir</th>
+                        <th class="text-right">Gross</th>
+                        <th class="text-right">Tare</th>
+                        <th class="text-right">Nett</th>
+                        <th class="text-center">Detail History</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody>
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="9" />
-                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
-                        <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
-                        <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
-                        <td class="px-3 py-2.5 text-center">
-                            <BadgeChip variant="amber">{{ item.EditReasonType || '-' }}</BadgeChip>
+                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID">
+                        <td class="text-center text-ink-muted">{{ (data.from || 1) + idx }}</td>
+                        <td class="text-center whitespace-nowrap"><CodeBadge>{{ item.TransactionID }}</CodeBadge></td>
+                        <td class="font-bold text-ink-strong whitespace-nowrap">{{ item.TruckNo }}</td>
+                        <td class="text-center">
+                            <BadgeChip variant="warning">{{ item.EditReasonType || '-' }}</BadgeChip>
                         </td>
-                        <td class="px-3 py-2.5 text-slate-700">{{ item.EditReason || '-' }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Gross) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496]">{{ formatKg(item.Nett) }}</td>
-                        <td class="px-3 py-2.5 text-center">
-                            <button
-                                type="button"
-                                @click="openHistoryDetail(item.TransactionID)"
-                                class="inline-flex items-center gap-1 rounded-md border border-[#17a2b8]/30 bg-[#e8f6f8] px-2.5 py-1 text-xs font-semibold text-[#138496] hover:bg-[#d3eef2]"
-                            >
+                        <td class="text-ink">{{ item.EditReason || '-' }}</td>
+                        <td class="text-right font-mono">{{ formatKg(item.Gross) }}</td>
+                        <td class="text-right font-mono">{{ formatKg(item.Tare) }}</td>
+                        <td class="text-right font-mono font-bold text-brand-ink">{{ formatKg(item.Nett) }}</td>
+                        <td class="text-center">
+                            <AppButton variant="outline-brand" size="xs" @click="openHistoryDetail(item.TransactionID)">
                                 <History class="h-3.5 w-3.5" />
                                 <span>Lihat Snapshot</span>
-                            </button>
+                            </AppButton>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </TableCard>
 
-        <!-- Snapshot Modal -->
-        <div v-if="modalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-            <div class="w-full max-w-5xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
-                <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-                    <h3 class="text-base font-bold text-slate-900">Riwayat Snapshot Transaksi — {{ modalTxId }}</h3>
-                    <button type="button" @click="modalOpen = false" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-                <div class="max-h-[70vh] overflow-auto p-5">
-                    <p v-if="loadingHistory" class="py-8 text-center text-sm text-slate-500">Memuat riwayat snapshot...</p>
-                    <p v-else-if="historyRows.length === 0" class="py-8 text-center text-sm text-slate-400">Tidak ada snapshot history tersimpan.</p>
-                    <table v-else class="min-w-full divide-y divide-slate-200 text-xs">
-                        <thead class="bg-slate-50">
-                            <tr>
-                                <th class="px-3 py-2 text-center font-bold text-slate-500">#</th>
-                                <th class="px-3 py-2 text-left font-bold text-slate-500">No. Polisi</th>
-                                <th class="px-3 py-2 text-left font-bold text-slate-500">Perusahaan</th>
-                                <th class="px-3 py-2 text-left font-bold text-slate-500">Material</th>
-                                <th class="px-3 py-2 text-right font-bold text-slate-500">Gross</th>
-                                <th class="px-3 py-2 text-right font-bold text-slate-500">Tare</th>
-                                <th class="px-3 py-2 text-right font-bold text-slate-500">Nett</th>
-                                <th class="px-3 py-2 text-left font-bold text-slate-500">Alasan</th>
-                                <th class="px-3 py-2 text-left font-bold text-slate-500">User</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            <tr v-for="h in historyRows" :key="h.id">
-                                <td class="px-3 py-2 text-center font-bold">{{ h.index }}</td>
-                                <td class="px-3 py-2 font-semibold">{{ h.TruckNo }}</td>
-                                <td class="px-3 py-2">{{ h.CompanyName || '-' }}</td>
-                                <td class="px-3 py-2">{{ h.MaterialName || '-' }}</td>
-                                <td class="px-3 py-2 text-right font-mono">{{ formatKg(h.Gross) }}</td>
-                                <td class="px-3 py-2 text-right font-mono">{{ formatKg(h.Tare) }}</td>
-                                <td class="px-3 py-2 text-right font-mono font-bold">{{ formatKg(h.Nett) }}</td>
-                                <td class="px-3 py-2">{{ h.EditReason || '-' }}</td>
-                                <td class="px-3 py-2">{{ h.user_name || '-' }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+        <ModalDialog
+            :open="modalOpen"
+            :title="`Riwayat Snapshot Transaksi — ${modalTxId}`"
+            max-width="5xl"
+            @close="modalOpen = false"
+        >
+            <p v-if="loadingHistory" class="py-8 text-center text-sm text-ink-muted">Memuat riwayat snapshot...</p>
+            <p v-else-if="historyRows.length === 0" class="py-8 text-center text-sm text-ink-subtle">Tidak ada snapshot history tersimpan.</p>
+            <table v-else class="ts-table">
+                <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        <th class="text-left">No. Polisi</th>
+                        <th class="text-left">Perusahaan</th>
+                        <th class="text-left">Material</th>
+                        <th class="text-right">Gross</th>
+                        <th class="text-right">Tare</th>
+                        <th class="text-right">Nett</th>
+                        <th class="text-left">Alasan</th>
+                        <th class="text-left">User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="h in historyRows" :key="h.id">
+                        <td class="text-center font-bold">{{ h.index }}</td>
+                        <td class="font-semibold">{{ h.TruckNo }}</td>
+                        <td>{{ h.CompanyName || '-' }}</td>
+                        <td>{{ h.MaterialName || '-' }}</td>
+                        <td class="text-right font-mono">{{ formatKg(h.Gross) }}</td>
+                        <td class="text-right font-mono">{{ formatKg(h.Tare) }}</td>
+                        <td class="text-right font-mono font-bold">{{ formatKg(h.Nett) }}</td>
+                        <td>{{ h.EditReason || '-' }}</td>
+                        <td>{{ h.user_name || '-' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </ModalDialog>
     </AuthenticatedLayout>
 </template>

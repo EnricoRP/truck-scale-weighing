@@ -20,12 +20,12 @@ const onChange = (event) => {
 </script>
 
 <template>
-    <div class="flex items-center gap-2 text-xs text-slate-600">
+    <div class="flex items-center gap-2 text-xs text-ink-muted">
         <span>Baris:</span>
         <select
             :value="modelValue"
             @change="onChange"
-            class="rounded-lg border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
+            class="rounded border border-line bg-surface-card py-1 pl-2.5 pr-7 text-xs font-semibold text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         >
             <option v-for="opt in options" :key="opt" :value="opt">{{ opt }}</option>
         </select>

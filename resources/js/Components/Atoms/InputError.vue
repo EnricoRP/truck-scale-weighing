@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-    <p v-if="message" class="mt-1 text-xs font-medium text-rose-600">
+    <p v-if="message" class="mt-1 text-xs font-medium text-danger">
         {{ message }}
     </p>
 </template>

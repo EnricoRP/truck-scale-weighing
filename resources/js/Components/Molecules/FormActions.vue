@@ -1,8 +1,6 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
 import { Save } from 'lucide-vue-next';
-import PrimaryButton from '@/Components/Atoms/PrimaryButton.vue';
-import SecondaryButton from '@/Components/Atoms/SecondaryButton.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 
 defineProps({
     showCancel: {
@@ -31,21 +29,27 @@ const emit = defineEmits(['cancel']);
 </script>
 
 <template>
-    <div class="flex items-center justify-end gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-4 rounded-b-xl">
-        <Link
+    <div class="flex items-center justify-end gap-2.5 border-t border-line bg-surface-subtle/70 px-5 py-3.5">
+        <AppButton
             v-if="showCancel && cancelUrl"
             :href="cancelUrl"
-            class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+            variant="outline"
+            size="sm"
         >
             {{ cancelText }}
-        </Link>
-        <SecondaryButton v-else-if="showCancel" @click="emit('cancel')">
+        </AppButton>
+        <AppButton
+            v-else-if="showCancel"
+            variant="outline"
+            size="sm"
+            @click="emit('cancel')"
+        >
             {{ cancelText }}
-        </SecondaryButton>
+        </AppButton>
 
-        <PrimaryButton type="submit" :processing="processing">
-            <Save class="h-4 w-4" />
+        <AppButton type="submit" variant="primary" size="sm" :processing="processing">
+            <Save class="h-3.5 w-3.5" />
             <span>{{ submitText }}</span>
-        </PrimaryButton>
+        </AppButton>
     </div>
 </template>

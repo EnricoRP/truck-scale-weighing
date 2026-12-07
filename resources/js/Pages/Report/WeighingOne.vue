@@ -3,14 +3,15 @@ import { ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import TableCard from '@/Components/Organisms/TableCard.vue';
-import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
-import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
-import SearchableSelect from '@/Components/Molecules/SearchableSelect.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
 import InputLabel from '@/Components/Atoms/InputLabel.vue';
 import TextInput from '@/Components/Atoms/TextInput.vue';
-import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
+import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import SearchableSelect from '@/Components/Molecules/SearchableSelect.vue';
+import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import TableCard from '@/Components/Organisms/TableCard.vue';
 import { formatKg } from '@/Utils/numberFormat';
 import { Download, RefreshCw, Pencil } from 'lucide-vue-next';
 
@@ -130,58 +131,46 @@ const exportExcel = () => {
             @change-per-page="changePerPage"
         >
             <template #actions>
-                <button
-                    type="button"
-                    @click="refreshData"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
+                <AppButton variant="outline" size="sm" @click="refreshData">
                     <RefreshCw class="h-3.5 w-3.5" :class="{ 'animate-spin': refreshing }" />
                     <span>Refresh</span>
-                </button>
-                <button
-                    type="button"
-                    @click="exportExcel"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#5eba00] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#4b9400]"
-                >
-                    <Download class="h-4 w-4" />
+                </AppButton>
+                <AppButton variant="success" size="sm" @click="exportExcel">
+                    <Download class="h-3.5 w-3.5" />
                     <span>Export Excel</span>
-                </button>
+                </AppButton>
             </template>
 
-            <table class="min-w-full divide-y divide-slate-200 text-xs">
-                <thead class="bg-slate-50">
+            <table class="ts-table">
+                <thead>
                     <tr>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">No</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">ID Transaksi</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Masuk</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">No. Polisi</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Perusahaan</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Material</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Berat 1</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Sopir</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Aksi</th>
+                        <th class="text-center">No</th>
+                        <th class="text-center">ID Transaksi</th>
+                        <th class="text-center">Masuk</th>
+                        <th class="text-left">No. Polisi</th>
+                        <th class="text-left">Perusahaan</th>
+                        <th class="text-left">Material</th>
+                        <th class="text-right">Berat 1</th>
+                        <th class="text-left">Sopir</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody>
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="9" />
-                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
-                        <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
-                        <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
-                        <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.CompanyName || '-' }}</td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.MaterialName || '-' }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-semibold">{{ formatKg(item.Gross) }}</td>
-                        <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ item.DriverName || '-' }}</td>
-                        <td class="px-3 py-2.5 text-center">
-                            <button
-                                type="button"
-                                @click="openEditModal(item.TransactionID)"
-                                class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100"
-                            >
+                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID">
+                        <td class="text-center text-ink-muted">{{ (data.from || 1) + idx }}</td>
+                        <td class="text-center whitespace-nowrap"><CodeBadge>{{ item.TransactionID }}</CodeBadge></td>
+                        <td class="text-center text-ink-muted whitespace-nowrap">{{ item.TransactionDate }}</td>
+                        <td class="font-bold text-ink-strong whitespace-nowrap">{{ item.TruckNo }}</td>
+                        <td class="text-ink whitespace-nowrap">{{ item.CompanyName || '-' }}</td>
+                        <td class="text-ink whitespace-nowrap">{{ item.MaterialName || '-' }}</td>
+                        <td class="text-right font-mono font-semibold">{{ formatKg(item.Gross) }}</td>
+                        <td class="text-ink-muted whitespace-nowrap">{{ item.DriverName || '-' }}</td>
+                        <td class="text-center">
+                            <AppButton variant="outline-warning" size="xs" @click="openEditModal(item.TransactionID)">
                                 <Pencil class="h-3.5 w-3.5" />
                                 <span>Edit</span>
-                            </button>
+                            </AppButton>
                         </td>
                     </tr>
                 </tbody>

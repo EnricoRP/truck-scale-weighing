@@ -1,6 +1,6 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
 import { Eye, Pencil, Trash2 } from 'lucide-vue-next';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 
 defineProps({
     viewUrl: {
@@ -36,50 +36,52 @@ defineEmits(['view', 'edit', 'delete']);
     <div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
         <slot name="prepend" />
 
-        <Link
+        <AppButton
             v-if="showView && viewUrl"
             :href="viewUrl"
-            class="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            variant="outline"
+            size="xs"
             title="Detail"
         >
-            <Eye class="h-3.5 w-3.5 text-slate-500" />
+            <Eye class="h-3.5 w-3.5 text-ink-muted" />
             <span>Detail</span>
-        </Link>
+        </AppButton>
 
         <template v-if="showEdit">
-            <Link
+            <AppButton
                 v-if="editUrl"
                 :href="editUrl"
-                class="inline-flex items-center gap-1 rounded border border-amber-400 bg-white px-2.5 py-1 text-xs font-medium text-amber-600 hover:bg-amber-50"
+                variant="outline-warning"
+                size="xs"
                 title="Edit Data"
             >
                 <Pencil class="h-3.5 w-3.5" />
                 <span>Edit</span>
-            </Link>
-            <button
+            </AppButton>
+            <AppButton
                 v-else
-                type="button"
+                variant="outline-warning"
+                size="xs"
                 :disabled="disabled"
                 @click="$emit('edit')"
-                class="inline-flex items-center gap-1 rounded border border-amber-400 bg-white px-2.5 py-1 text-xs font-medium text-amber-600 hover:bg-amber-50 disabled:opacity-50"
                 title="Edit Data"
             >
                 <Pencil class="h-3.5 w-3.5" />
                 <span>Edit</span>
-            </button>
+            </AppButton>
         </template>
 
-        <button
+        <AppButton
             v-if="showDelete"
-            type="button"
+            variant="outline-danger"
+            size="xs"
             :disabled="disabled"
             @click="$emit('delete')"
-            class="inline-flex items-center gap-1 rounded border border-rose-400 bg-white px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-50"
             title="Hapus Data"
         >
             <Trash2 class="h-3.5 w-3.5" />
             <span>Hapus</span>
-        </button>
+        </AppButton>
 
         <slot name="append" />
     </div>

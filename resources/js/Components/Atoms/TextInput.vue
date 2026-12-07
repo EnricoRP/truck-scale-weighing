@@ -10,6 +10,10 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    controlSize: {
+        type: String,
+        default: 'md', // 'sm' | 'md'
+    },
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -26,10 +30,11 @@ defineExpose({
         :value="modelValue"
         @input="emit('update:modelValue', $event.target.value)"
         :class="[
-            'block w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 read-only:bg-slate-50 read-only:text-slate-600',
+            'block w-full rounded-md border bg-surface-card text-ink-strong transition-colors placeholder:text-ink-subtle focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-ink-muted read-only:bg-surface-subtle read-only:text-ink-muted',
+            controlSize === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm',
             invalid
-                ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                : 'border-slate-300 focus:border-[#17a2b8] focus:ring-[#17a2b8]/20',
+                ? 'border-danger focus:border-danger focus:ring-danger/20'
+                : 'border-line-strong focus:border-brand focus:ring-brand/20',
         ]"
     />
 </template>

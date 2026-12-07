@@ -1,8 +1,20 @@
 <script setup>
-defineProps({
+const props = defineProps({
     modelValue: {
-        type: [String, Number],
+        type: [String, Number, Array],
         default: '',
+    },
+    multiple: {
+        type: Boolean,
+        default: false,
+    },
+    size: {
+        type: [Number, String],
+        default: undefined,
+    },
+    controlSize: {
+        type: String,
+        default: 'md', // 'sm' | 'md'
     },
     invalid: {
         type: Boolean,
@@ -11,17 +23,29 @@ defineProps({
 });
 
 const emit = defineEmits(['update:modelValue']);
+
+const onChange = (event) => {
+    if (props.multiple) {
+        const selected = Array.from(event.target.selectedOptions).map((o) => o.value);
+        emit('update:modelValue', selected);
+    } else {
+        emit('update:modelValue', event.target.value);
+    }
+};
 </script>
 
 <template>
     <select
         :value="modelValue"
-        @change="emit('update:modelValue', $event.target.value)"
+        :multiple="multiple"
+        :size="size"
+        @change="onChange"
         :class="[
-            'block w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 shadow-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100',
+            'block w-full rounded-md border bg-surface-card text-ink-strong transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-surface-hover',
+            controlSize === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm',
             invalid
-                ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                : 'border-slate-300 focus:border-[#17a2b8] focus:ring-[#17a2b8]/20',
+                ? 'border-danger focus:border-danger focus:ring-danger/20'
+                : 'border-line-strong focus:border-brand focus:ring-brand/20',
         ]"
     >
         <slot />

@@ -4,6 +4,7 @@ import '../css/app.css';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
+import { THEME_TOKENS } from './tokens/theme';
 
 const appName = 'Truck Scale — PT CMWI';
 const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
@@ -24,7 +25,7 @@ createInertiaApp({
             .mount(el);
     },
     progress: {
-        color: '#17a2b8',
+        color: THEME_TOKENS.brand,
         showSpinner: true,
         includeCSS: true,
         delay: 150,

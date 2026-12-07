@@ -46,11 +46,11 @@ const handlePerPageChange = (val) => {
 <template>
     <div
         v-if="total > 0 || links.length > 3"
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/50 px-5 py-3 rounded-b-xl"
+        class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface-subtle/60 px-5 py-3"
     >
         <div class="flex items-center gap-3">
-            <span class="text-xs font-medium text-slate-600">
-                Menampilkan <strong class="text-slate-900">{{ from || 0 }}</strong> – <strong class="text-slate-900">{{ to || 0 }}</strong> dari <strong class="text-slate-900">{{ total }}</strong> {{ unit }}
+            <span class="text-xs font-medium text-ink-muted">
+                Menampilkan <strong class="text-ink-strong">{{ from || 0 }}</strong> – <strong class="text-ink-strong">{{ to || 0 }}</strong> dari <strong class="text-ink-strong">{{ total }}</strong> {{ unit }}
             </span>
             <PerPageSelect
                 v-if="showPerPage"

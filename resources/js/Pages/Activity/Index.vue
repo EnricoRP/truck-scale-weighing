@@ -3,8 +3,8 @@ import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import TableCard from '@/Components/Organisms/TableCard.vue';
 import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import TableCard from '@/Components/Organisms/TableCard.vue';
 
 const props = defineProps({
     data: {
@@ -49,20 +49,20 @@ const triggerSearch = () => {
             @search="triggerSearch"
             @change-per-page="triggerSearch"
         >
-            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-slate-50">
+            <table class="ts-table">
+                <thead>
                     <tr>
-                        <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 w-44">Nama User</th>
-                        <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">Detail Aktivitas</th>
-                        <th scope="col" class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500 w-48">Tanggal</th>
+                        <th class="text-left w-44">Nama User</th>
+                        <th class="text-left">Detail Aktivitas</th>
+                        <th class="text-center w-48">Tanggal</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody>
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="3" />
-                    <tr v-for="item in data.data" :key="item.id" class="hover:bg-slate-50/70">
-                        <td class="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap">{{ item.user_name }}</td>
-                        <td class="px-4 py-3 text-slate-600">{{ item.logs }}</td>
-                        <td class="px-4 py-3 text-center text-xs text-slate-500 whitespace-nowrap">{{ item.created_at }}</td>
+                    <tr v-for="item in data.data" :key="item.id">
+                        <td class="font-semibold text-ink whitespace-nowrap">{{ item.user_name }}</td>
+                        <td class="text-ink-muted">{{ item.logs }}</td>
+                        <td class="text-center text-xs text-ink-muted whitespace-nowrap tabular-nums">{{ item.created_at }}</td>
                     </tr>
                 </tbody>
             </table>

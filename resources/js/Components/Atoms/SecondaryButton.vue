@@ -1,4 +1,6 @@
 <script setup>
+import AppButton from './AppButton.vue';
+
 defineProps({
     type: {
         type: String,
@@ -8,15 +10,15 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    size: {
+        type: String,
+        default: 'md',
+    },
 });
 </script>
 
 <template>
-    <button
-        :type="type"
-        :disabled="disabled"
-        class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-150 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17a2b8] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-    >
+    <AppButton :type="type" :disabled="disabled" :size="size" variant="outline">
         <slot />
-    </button>
+    </AppButton>
 </template>

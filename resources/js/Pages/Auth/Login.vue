@@ -1,6 +1,11 @@
 <script setup>
 import { Head, useForm } from '@inertiajs/vue3';
-import { Scale, Lock, User as UserIcon, LogIn } from 'lucide-vue-next';
+import { LogIn } from 'lucide-vue-next';
+import AppButton from '@/Components/Atoms/AppButton.vue';
+import InputError from '@/Components/Atoms/InputError.vue';
+import InputLabel from '@/Components/Atoms/InputLabel.vue';
+import TextInput from '@/Components/Atoms/TextInput.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
 
 const form = useForm({
     email: '',
@@ -16,7 +21,7 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="min-h-screen flex items-center justify-center bg-[#f5f7fb] px-4 py-12 text-[#495057]">
+    <div class="min-h-screen flex items-center justify-center bg-surface-page px-4 py-12 text-ink">
         <Head title="Login — Truck Scale" />
 
         <div class="w-full max-w-md">
@@ -25,82 +30,66 @@ const submit = () => {
                 <div class="mx-auto mb-3 flex items-center justify-center">
                     <img src="/image/icon.png" alt="PT. CMWI Truck Scale" class="h-14 w-auto object-contain" />
                 </div>
-                <h1 class="text-2xl font-extrabold tracking-tight text-slate-800">Truck Scale System</h1>
-                <p class="mt-1 text-sm text-slate-500">PT. Central Motor Wheel Indonesia</p>
+                <h1 class="text-2xl font-extrabold tracking-tight text-ink-strong">Truck Scale System</h1>
+                <p class="mt-1 text-sm text-ink-muted">PT. Central Motor Wheel Indonesia</p>
             </div>
 
             <!-- Login Card -->
-            <div class="rounded-2xl border border-slate-200 border-t-[3px] border-t-[#17a2b8] bg-white p-7 shadow-lg">
-                <h2 class="text-lg font-bold text-[#495057]">Login to your account</h2>
-                <p class="mt-1 text-xs text-slate-500">Gunakan username dan password yang terdaftar.</p>
-
-                <form @submit.prevent="submit" class="mt-6 space-y-5">
+            <BaseCard title="Login to your account" subtitle="Gunakan username dan password yang terdaftar">
+                <form @submit.prevent="submit" class="space-y-4">
                     <div>
-                        <label for="email" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                            Username
-                        </label>
-                        <div class="relative">
-                            <UserIcon class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                            <input
-                                id="email"
-                                v-model="form.email"
-                                type="text"
-                                name="email"
-                                autocomplete="username"
-                                required
-                                autofocus
-                                placeholder="Masukkan username"
-                                class="block w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#17a2b8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
-                            />
-                        </div>
-                        <p v-if="form.errors.email" class="mt-1.5 text-xs font-medium text-rose-600">
-                            {{ form.errors.email }}
-                        </p>
+                        <InputLabel for-id="email" value="Username" required />
+                        <TextInput
+                            id="email"
+                            v-model="form.email"
+                            type="text"
+                            name="email"
+                            autocomplete="username"
+                            required
+                            autofocus
+                            :invalid="Boolean(form.errors.email)"
+                            placeholder="Masukkan username"
+                        />
+                        <InputError :message="form.errors.email" />
                     </div>
 
                     <div>
-                        <label for="password" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                            Password
-                        </label>
-                        <div class="relative">
-                            <Lock class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                            <input
-                                id="password"
-                                v-model="form.password"
-                                type="password"
-                                name="password"
-                                autocomplete="current-password"
-                                required
-                                placeholder="Masukkan password"
-                                class="block w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#17a2b8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
-                            />
-                        </div>
-                        <p v-if="form.errors.password" class="mt-1.5 text-xs font-medium text-rose-600">
-                            {{ form.errors.password }}
-                        </p>
+                        <InputLabel for-id="password" value="Password" required />
+                        <TextInput
+                            id="password"
+                            v-model="form.password"
+                            type="password"
+                            name="password"
+                            autocomplete="current-password"
+                            required
+                            :invalid="Boolean(form.errors.password)"
+                            placeholder="Masukkan password"
+                        />
+                        <InputError :message="form.errors.password" />
                     </div>
 
                     <div class="flex items-center justify-between">
-                        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                        <label class="inline-flex items-center gap-2 text-xs text-ink-muted cursor-pointer">
                             <input
                                 v-model="form.remember"
                                 type="checkbox"
-                                class="rounded border-slate-300 text-[#467fcf] focus:ring-[#467fcf]"
+                                class="rounded border-line-strong text-primary focus:ring-primary"
                             />
                             <span>Ingat sesi login</span>
                         </label>
                     </div>
 
-                    <button
+                    <AppButton
                         type="submit"
-                        :disabled="form.processing"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#467fcf] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#316cbe] focus:outline-none focus:ring-2 focus:ring-[#467fcf] focus:ring-offset-2 disabled:opacity-60"
+                        variant="primary"
+                        :processing="form.processing"
+                        class="w-full"
                     >
                         <LogIn class="h-4 w-4" />
                         <span>{{ form.processing ? 'Memproses...' : 'Masuk' }}</span>
-                    </button>
+                    </AppButton>
                 </form>
-            </div>
+            </BaseCard>
         </div>
     </div>
 </template>

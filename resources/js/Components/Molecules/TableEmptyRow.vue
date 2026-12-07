@@ -15,10 +15,10 @@ defineProps({
 
 <template>
     <tr>
-        <td :colspan="colspan" class="px-6 py-12 text-center">
-            <div class="flex flex-col items-center justify-center text-slate-400">
-                <Inbox class="mb-2 h-8 w-8 stroke-1" />
-                <p class="text-sm font-medium text-slate-500">{{ message }}</p>
+        <td :colspan="colspan" class="px-6 py-10 text-center">
+            <div class="flex flex-col items-center justify-center text-ink-subtle">
+                <Inbox class="mb-2 h-7 w-7 stroke-1" />
+                <p class="text-xs font-medium text-ink-muted">{{ message }}</p>
             </div>
         </td>
     </tr>

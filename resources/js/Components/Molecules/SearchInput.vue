@@ -30,21 +30,21 @@ const clear = () => {
 
 <template>
     <div class="relative w-full sm:w-64">
-        <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
         <input
             type="text"
             :value="modelValue"
             :placeholder="placeholder"
             @input="onInput"
             @keyup.enter="emit('search', modelValue)"
-            class="block w-full rounded-full border border-slate-300 bg-white py-1.5 pl-9 pr-8 text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
+            class="block w-full rounded-full border border-line-strong bg-surface-card py-1.5 pl-9 pr-8 text-[13px] text-ink-strong placeholder:text-ink-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
         <button
             v-if="modelValue"
             type="button"
             @click="clear"
             aria-label="Hapus pencarian"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink"
         >
             <X class="h-3.5 w-3.5" />
         </button>

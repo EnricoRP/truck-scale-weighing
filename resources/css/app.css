@@ -2,9 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    /* Surfaces (RGB triplets for full opacity-modifier support) */
+    --ts-bg-page: 245 247 251;        /* #f5f7fb */
+    --ts-bg-card: 255 255 255;        /* #ffffff */
+    --ts-bg-subtle: 248 250 252;      /* #f8fafc */
+    --ts-bg-hover: 241 245 249;       /* #f1f5f9 */
+
+    /* Borders */
+    --ts-border: 226 232 240;         /* #e2e8f0 */
+    --ts-border-strong: 203 213 225;  /* #cbd5e1 */
+
+    /* Typography / Ink */
+    --ts-ink: 73 80 87;               /* #495057 */
+    --ts-ink-strong: 30 41 59;        /* #1e293b */
+    --ts-ink-muted: 100 116 139;      /* #64748b */
+    --ts-ink-subtle: 148 163 184;     /* #94a3b8 */
+
+    /* Brand (Cyan / Navbar & Active Accents) */
+    --ts-brand: 23 162 184;           /* #17a2b8 */
+    --ts-brand-hover: 19 132 150;     /* #138496 */
+    --ts-brand-soft: 232 246 248;     /* #e8f6f8 */
+    --ts-brand-ink: 15 107 122;       /* #0f6b7a */
+
+    /* Primary Action (Blue / Timbang Keluar / Tambah / Login) */
+    --ts-primary: 70 127 207;         /* #467fcf */
+    --ts-primary-hover: 49 108 190;   /* #316cbe */
+    --ts-primary-soft: 238 244 252;   /* #eef4fc */
+    --ts-primary-ink: 41 90 166;      /* #295aa6 */
+
+    /* Success Action (Green / Timbang Masuk / Excel / Simpan) */
+    --ts-success: 94 186 0;           /* #5eba00 */
+    --ts-success-hover: 75 148 0;     /* #4b9400 */
+    --ts-success-soft: 240 249 232;   /* #f0f9e8 */
+    --ts-success-ink: 59 117 0;       /* #3b7500 */
+
+    /* Warning / Edit */
+    --ts-warning: 253 151 68;         /* #fd9744 */
+    --ts-warning-hover: 229 128 46;   /* #e5802e */
+    --ts-warning-soft: 255 247 237;   /* #fff7ed */
+    --ts-warning-ink: 180 83 9;       /* #b45309 */
+
+    /* Danger / Void / Hapus */
+    --ts-danger: 205 32 31;           /* #cd201f */
+    --ts-danger-hover: 168 24 23;     /* #a81817 */
+    --ts-danger-soft: 254 242 242;    /* #fef2f2 */
+    --ts-danger-ink: 185 28 28;       /* #b91c1c */
+
+    /* Neutral & Secondary Gray */
+    --ts-neutral: 107 114 120;        /* #6b7278 */
+    --ts-neutral-hover: 83 88 93;     /* #53585d */
+    --ts-secondary: 134 142 150;      /* #868e96 */
+    --ts-secondary-hover: 114 123 132;/* #727b84 */
+
+    /* Live Scale & PLC Status */
+    --ts-scale-masuk: rgba(94, 186, 0, 0.3);
+    --ts-scale-keluar: rgba(70, 127, 207, 0.3);
+    --ts-scale-edit: rgba(253, 151, 68, 0.3);
+    --ts-ws-connected: 84 181 108;    /* #54b56c */
+    --ts-ws-disconnected: 173 8 8;    /* #ad0808 */
+    --ts-plc-good: 61 195 63;         /* #3dc33f */
+    --ts-plc-warn: 228 232 41;        /* #e4e829 */
+    --ts-plc-error: 195 61 61;        /* #c33d3d */
+}
+
 @layer base {
     body {
         font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: rgb(var(--ts-bg-page));
+        color: rgb(var(--ts-ink));
     }
 }
 
@@ -32,6 +98,33 @@
 @media (min-width: 1200px) {
     .cmwi-container {
         max-width: 1380px;
+    }
+}
+
+@layer components {
+    /* Unified data table styling matching /company and / */
+    .ts-table {
+        @apply min-w-full divide-y divide-line text-[13px];
+    }
+
+    .ts-table thead {
+        @apply bg-surface-subtle;
+    }
+
+    .ts-table thead th {
+        @apply px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted whitespace-nowrap;
+    }
+
+    .ts-table tbody {
+        @apply divide-y divide-line/60 bg-surface-card;
+    }
+
+    .ts-table tbody tr {
+        @apply odd:bg-surface-card even:bg-surface-subtle/60 hover:bg-surface-hover/70 transition-colors;
+    }
+
+    .ts-table tbody td {
+        @apply px-4 py-2.5 text-ink;
     }
 }
 

@@ -1,13 +1,18 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import TableCard from '@/Components/Organisms/TableCard.vue';
-import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
-import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
+import InputLabel from '@/Components/Atoms/InputLabel.vue';
+import TextInput from '@/Components/Atoms/TextInput.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
+import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
+import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import TableCard from '@/Components/Organisms/TableCard.vue';
 import { formatKgInt } from '@/Utils/numberFormat';
 import { Plus, Pencil, Trash2, Printer, Ban, Search } from 'lucide-vue-next';
 
@@ -167,133 +172,106 @@ const submitReasonAction = async () => {
         >
             <template #filters>
                 <form @submit.prevent="applyFilter" class="flex flex-wrap items-center gap-2">
-                    <input
-                        type="date"
-                        v-model="dateStart"
-                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
-                    />
-                    <span class="text-xs text-slate-400">s/d</span>
-                    <input
-                        type="date"
-                        v-model="dateEnd"
-                        class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
-                    />
-                    <input
+                    <TextInput type="date" v-model="dateStart" control-size="sm" class="w-auto" />
+                    <span class="text-xs text-ink-subtle">s/d</span>
+                    <TextInput type="date" v-model="dateEnd" control-size="sm" class="w-auto" />
+                    <TextInput
                         type="text"
                         v-model="truckNo"
                         @input="truckNo = truckNo.toUpperCase()"
                         placeholder="No. Polisi"
-                        class="w-32 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs uppercase text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
+                        control-size="sm"
+                        class="w-32 uppercase"
                     />
-                    <button
-                        type="submit"
-                        class="inline-flex items-center gap-1 rounded-lg bg-[#5eba00] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4b9400]"
-                    >
+                    <AppButton type="submit" variant="primary" size="sm">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
-                    </button>
+                    </AppButton>
                 </form>
             </template>
 
-            <table class="min-w-full divide-y divide-slate-200 text-xs">
-                <thead class="bg-slate-50">
+            <table class="ts-table">
+                <thead>
                     <tr>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">No</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">ID</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Masuk</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Keluar</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">No. Polisi</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Perusahaan</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Barang</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Keterangan</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Berat 1</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Berat 2</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Netto</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Clerk 1</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Clerk 2</th>
+                        <th class="text-center">No</th>
+                        <th class="text-center">ID</th>
+                        <th class="text-center">Masuk</th>
+                        <th class="text-center">Keluar</th>
+                        <th class="text-left">No. Polisi</th>
+                        <th class="text-left">Perusahaan</th>
+                        <th class="text-left">Barang</th>
+                        <th class="text-left">Keterangan</th>
+                        <th class="text-right">Berat 1</th>
+                        <th class="text-right">Berat 2</th>
+                        <th class="text-right">Netto</th>
+                        <th class="text-left">Clerk 1</th>
+                        <th class="text-left">Clerk 2</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody>
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="13" />
                     <tr
                         v-for="(item, idx) in data.data"
                         :key="item.TransactionID"
                         @click="selectedId = item.TransactionID"
                         :class="[
-                            'cursor-pointer transition-colors',
-                            selectedId === item.TransactionID ? 'bg-[#e8f6f8] ring-1 ring-inset ring-[#17a2b8]' : 'hover:bg-slate-50',
+                            'cursor-pointer',
+                            selectedId === item.TransactionID ? '!bg-brand-soft ring-1 ring-inset ring-brand' : '',
                         ]"
                     >
-                        <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
-                        <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
-                        <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDateOut }}</td>
-                        <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">
+                        <td class="text-center text-ink-muted">{{ (data.from || 1) + idx }}</td>
+                        <td class="text-center whitespace-nowrap"><CodeBadge>{{ item.TransactionID }}</CodeBadge></td>
+                        <td class="text-center text-ink-muted whitespace-nowrap">{{ item.TransactionDate }}</td>
+                        <td class="text-center text-ink-muted whitespace-nowrap">{{ item.TransactionDateOut }}</td>
+                        <td class="font-bold text-ink-strong whitespace-nowrap">{{ item.TruckNo }}</td>
+                        <td class="text-ink whitespace-nowrap">
                             <span v-if="item.CompanyName">{{ item.CompanyName }}</span>
-                            <BadgeChip v-else variant="rose">[deleted company]</BadgeChip>
+                            <BadgeChip v-else variant="danger">[deleted company]</BadgeChip>
                         </td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">
+                        <td class="text-ink whitespace-nowrap">
                             <span v-if="item.MaterialName">{{ item.MaterialName }}</span>
-                            <BadgeChip v-else variant="rose">[deleted material]</BadgeChip>
+                            <BadgeChip v-else variant="danger">[deleted material]</BadgeChip>
                         </td>
-                        <td class="px-3 py-2.5 text-slate-600 max-w-[140px] truncate">{{ item.Remark1 || '-' }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono text-slate-800 whitespace-nowrap">{{ formatKgInt(item.Gross) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono text-slate-800 whitespace-nowrap">{{ formatKgInt(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496] whitespace-nowrap">{{ formatKgInt(item.Nett) }}</td>
-                        <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ item.user_add_name || '-' }}</td>
-                        <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ item.user_edit_name || '-' }}</td>
+                        <td class="text-ink-muted max-w-[140px] truncate">{{ item.Remark1 || '-' }}</td>
+                        <td class="text-right font-mono text-ink whitespace-nowrap">{{ formatKgInt(item.Gross) }}</td>
+                        <td class="text-right font-mono text-ink whitespace-nowrap">{{ formatKgInt(item.Tare) }}</td>
+                        <td class="text-right font-mono font-bold text-brand-ink whitespace-nowrap">{{ formatKgInt(item.Nett) }}</td>
+                        <td class="text-ink-muted whitespace-nowrap">{{ item.user_add_name || '-' }}</td>
+                        <td class="text-ink-muted whitespace-nowrap">{{ item.user_edit_name || '-' }}</td>
                     </tr>
                 </tbody>
             </table>
         </TableCard>
 
         <!-- Action Bar -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <template v-if="isAdminOrSuper">
-                <Link
-                    :href="route('weighing.create')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#467fcf] px-4 py-2 text-xs font-semibold text-white hover:bg-[#316cbe]"
-                >
-                    <Plus class="h-4 w-4" />
-                    <span>Tambah</span>
-                </Link>
-                <button
-                    type="button"
-                    @click="openEditPage"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-600"
-                >
-                    <Pencil class="h-4 w-4" />
-                    <span>View / Edit</span>
-                </button>
-                <button
-                    type="button"
-                    @click="openReasonDialog('delete')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
-                >
-                    <Trash2 class="h-4 w-4" />
-                    <span>Hapus</span>
-                </button>
-            </template>
+        <BaseCard class="mt-4">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <template v-if="isAdminOrSuper">
+                    <AppButton :href="route('weighing.create')" variant="primary" size="sm">
+                        <Plus class="h-3.5 w-3.5" />
+                        <span>Tambah</span>
+                    </AppButton>
+                    <AppButton variant="warning" size="sm" @click="openEditPage">
+                        <Pencil class="h-3.5 w-3.5" />
+                        <span>View / Edit</span>
+                    </AppButton>
+                    <AppButton variant="danger" size="sm" @click="openReasonDialog('delete')">
+                        <Trash2 class="h-3.5 w-3.5" />
+                        <span>Hapus</span>
+                    </AppButton>
+                </template>
 
-            <button
-                type="button"
-                @click="openReasonDialog('print')"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[#17a2b8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#138496]"
-            >
-                <Printer class="h-4 w-4" />
-                <span>Cetak</span>
-            </button>
+                <AppButton variant="brand" size="sm" @click="openReasonDialog('print')">
+                    <Printer class="h-3.5 w-3.5" />
+                    <span>Cetak</span>
+                </AppButton>
 
-            <button
-                type="button"
-                @click="openReasonDialog('cancel2')"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            >
-                <Ban class="h-4 w-4" />
-                <span>Batal Timbang 2</span>
-            </button>
-        </div>
+                <AppButton variant="outline" size="sm" @click="openReasonDialog('cancel2')">
+                    <Ban class="h-3.5 w-3.5" />
+                    <span>Batal Timbang 2</span>
+                </AppButton>
+            </div>
+        </BaseCard>
 
         <ConfirmDialog
             :open="reasonModal.open"
@@ -308,13 +286,8 @@ const submitReasonAction = async () => {
             @close="reasonModal.open = false"
         >
             <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Alasan / Keterangan</label>
-                <input
-                    v-model="reasonModal.reason"
-                    type="text"
-                    placeholder="Masukkan alasan..."
-                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
-                />
+                <InputLabel value="Alasan / Keterangan" />
+                <TextInput v-model="reasonModal.reason" placeholder="Masukkan alasan..." />
             </div>
         </ConfirmDialog>
 

@@ -27,10 +27,10 @@ const isNext = (label) => {
                 :href="link.url"
                 preserve-scroll
                 :class="[
-                    'inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-colors',
+                    'inline-flex h-8 min-w-[2rem] items-center justify-center rounded px-2.5 text-xs font-semibold transition-colors',
                     link.active
-                        ? 'bg-[#17a2b8] text-white shadow-sm'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100',
+                        ? 'bg-brand text-white border border-brand'
+                        : 'border border-line bg-surface-card text-ink hover:bg-surface-hover',
                 ]"
             >
                 <ChevronLeft v-if="isPrev(link.label)" class="h-3.5 w-3.5" />
@@ -39,7 +39,7 @@ const isNext = (label) => {
             </Link>
             <span
                 v-else
-                class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-2.5 text-xs font-medium text-slate-400"
+                class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded border border-line bg-surface-subtle px-2.5 text-xs font-medium text-ink-subtle"
             >
                 <ChevronLeft v-if="isPrev(link.label)" class="h-3.5 w-3.5" />
                 <ChevronRight v-else-if="isNext(link.label)" class="h-3.5 w-3.5" />

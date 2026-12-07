@@ -3,6 +3,7 @@ import { ref, computed } from 'vue';
 import axios from 'axios';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
 import ScaleMonitorCard from '@/Components/Organisms/ScaleMonitorCard.vue';
 import SearchableSelect from '@/Components/Molecules/SearchableSelect.vue';
 import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
@@ -11,6 +12,7 @@ import TextInput from '@/Components/Atoms/TextInput.vue';
 import PrimaryButton from '@/Components/Atoms/PrimaryButton.vue';
 import SecondaryButton from '@/Components/Atoms/SecondaryButton.vue';
 import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
 import { useTruckScaleStream } from '@/Composables/useTruckScaleStream';
 import { formatKg } from '@/Utils/numberFormat';
 import { CheckCircle2, RotateCcw, Truck } from 'lucide-vue-next';
@@ -252,102 +254,105 @@ const handleSaveClick = () => {
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <!-- Left Form -->
             <div class="lg:col-span-6">
-                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm space-y-4">
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <InputLabel for-id="TransactionID" value="ID Transaksi" />
-                            <TextInput id="TransactionID" v-model="transactionId" readonly class="font-mono font-bold text-[#138496]" />
+                <BaseCard>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <InputLabel for-id="TransactionID" value="ID Transaksi" />
+                                <TextInput id="TransactionID" v-model="transactionId" readonly class="font-mono font-bold text-brand-ink" />
+                            </div>
+                            <div>
+                                <InputLabel for-id="TransactionDate" value="Tanggal" />
+                                <TextInput id="TransactionDate" v-model="transactionDate" readonly />
+                            </div>
                         </div>
-                        <div>
-                            <InputLabel for-id="TransactionDate" value="Tanggal" />
-                            <TextInput id="TransactionDate" v-model="transactionDate" readonly />
-                        </div>
-                    </div>
 
-                    <div>
-                        <InputLabel for-id="TruckNo" value="No. Polisi" required />
-                        <TextInput
-                            id="TruckNo"
-                            v-model="truckNo"
-                            @input="onTruckNoInput"
-                            :invalid="Boolean(invalidFields.TruckNo)"
-                            placeholder="Contoh: N-1234-AB"
-                            class="text-base font-bold uppercase tracking-wide"
-                        />
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                            <InputLabel value="Nama Perusahaan" required />
-                            <SearchableSelect
-                                v-model="companyId"
-                                :options="companies"
-                                :invalid="Boolean(invalidFields.CompanyID)"
-                                placeholder="Pilih Perusahaan..."
-                            />
-                        </div>
-                        <div>
-                            <InputLabel value="Nama Material" required />
-                            <SearchableSelect
-                                v-model="materialId"
-                                :options="materials"
-                                :invalid="Boolean(invalidFields.MaterialID)"
-                                placeholder="Pilih Material..."
-                            />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <InputLabel for-id="DriverName" value="Nama Driver" required />
+                            <InputLabel for-id="TruckNo" value="No. Polisi" required />
                             <TextInput
-                                id="DriverName"
-                                v-model="driverName"
-                                :invalid="Boolean(invalidFields.DriverName)"
-                                placeholder="Nama pengemudi"
+                                id="TruckNo"
+                                v-model="truckNo"
+                                @input="onTruckNoInput"
+                                :invalid="Boolean(invalidFields.TruckNo)"
+                                placeholder="Contoh: N-1234-AB"
+                                class="text-base font-bold uppercase tracking-wide"
                             />
                         </div>
-                        <div>
-                            <InputLabel for-id="Remark1" value="Keterangan" />
-                            <TextInput id="Remark1" v-model="remark1" placeholder="Opsional" />
-                        </div>
-                    </div>
 
-                    <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
-                        <div class="rounded-xl bg-slate-50 p-3 border border-slate-200/70">
-                            <span class="block text-[11px] font-bold uppercase text-slate-500">Berat 1 (Gross)</span>
-                            <span class="mt-1 block font-mono text-lg font-extrabold text-slate-900 tabular-nums">{{ formatKg(gross) }} KG</span>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <InputLabel value="Nama Perusahaan" required />
+                                <SearchableSelect
+                                    v-model="companyId"
+                                    :options="companies"
+                                    :invalid="Boolean(invalidFields.CompanyID)"
+                                    placeholder="Pilih Perusahaan..."
+                                />
+                            </div>
+                            <div>
+                                <InputLabel value="Nama Material" required />
+                                <SearchableSelect
+                                    v-model="materialId"
+                                    :options="materials"
+                                    :invalid="Boolean(invalidFields.MaterialID)"
+                                    placeholder="Pilih Material..."
+                                />
+                            </div>
                         </div>
-                        <div class="rounded-xl bg-slate-50 p-3 border border-slate-200/70">
-                            <span class="block text-[11px] font-bold uppercase text-slate-500">Berat 2 (Tare)</span>
-                            <span class="mt-1 block font-mono text-lg font-extrabold text-slate-500 tabular-nums">{{ formatKg(tare) }} KG</span>
-                        </div>
-                        <div class="rounded-xl bg-slate-50 p-3 border border-slate-200/70">
-                            <span class="block text-[11px] font-bold uppercase text-slate-500">Berat Netto</span>
-                            <span class="mt-1 block font-mono text-lg font-extrabold text-[#138496] tabular-nums">{{ formatKg(nett) }} KG</span>
-                        </div>
-                    </div>
 
-                    <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
-                        <SecondaryButton @click="resetForm">
-                            <RotateCcw class="h-4 w-4" />
-                            <span>Batal</span>
-                        </SecondaryButton>
-                        <PrimaryButton
-                            variant="emerald"
-                            :processing="isSaving"
-                            :disabled="duplicateTruckBlocked"
-                            @click="handleSaveClick"
-                        >
-                            <CheckCircle2 class="h-4 w-4" />
-                            <span>{{ isTimbang2Mode ? 'Simpan Timbang 2' : 'Timbang Masuk' }}</span>
-                        </PrimaryButton>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <InputLabel for-id="DriverName" value="Nama Driver" required />
+                                <TextInput
+                                    id="DriverName"
+                                    v-model="driverName"
+                                    :invalid="Boolean(invalidFields.DriverName)"
+                                    placeholder="Nama pengemudi"
+                                />
+                            </div>
+                            <div>
+                                <InputLabel for-id="Remark1" value="Keterangan" />
+                                <TextInput id="Remark1" v-model="remark1" placeholder="Opsional" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 border-t border-line pt-4 sm:grid-cols-3">
+                            <div class="rounded-md bg-surface-subtle p-3 border border-line">
+                                <span class="block text-[11px] font-bold uppercase text-ink-muted">Berat 1 (Gross)</span>
+                                <span class="mt-1 block font-mono text-lg font-extrabold text-ink-strong tabular-nums">{{ formatKg(gross) }} KG</span>
+                            </div>
+                            <div class="rounded-md bg-surface-subtle p-3 border border-line">
+                                <span class="block text-[11px] font-bold uppercase text-ink-muted">Berat 2 (Tare)</span>
+                                <span class="mt-1 block font-mono text-lg font-extrabold text-ink-muted tabular-nums">{{ formatKg(tare) }} KG</span>
+                            </div>
+                            <div class="rounded-md bg-surface-subtle p-3 border border-line">
+                                <span class="block text-[11px] font-bold uppercase text-ink-muted">Berat Netto</span>
+                                <span class="mt-1 block font-mono text-lg font-extrabold text-brand-ink tabular-nums">{{ formatKg(nett) }} KG</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-3 border-t border-line pt-4">
+                            <SecondaryButton size="sm" @click="resetForm">
+                                <RotateCcw class="h-3.5 w-3.5" />
+                                <span>Batal</span>
+                            </SecondaryButton>
+                            <PrimaryButton
+                                variant="success"
+                                size="sm"
+                                :processing="isSaving"
+                                :disabled="duplicateTruckBlocked"
+                                @click="handleSaveClick"
+                            >
+                                <CheckCircle2 class="h-3.5 w-3.5" />
+                                <span>{{ isTimbang2Mode ? 'Simpan Timbang 2' : 'Timbang Masuk' }}</span>
+                            </PrimaryButton>
+                        </div>
                     </div>
-                </div>
+                </BaseCard>
             </div>
 
             <!-- Right: Live Scale + Open Trucks Table -->
-            <div class="lg:col-span-6 space-y-5">
+            <div class="lg:col-span-6 space-y-4">
                 <ScaleMonitorCard
                     variant="masuk"
                     :formatted-weight="formattedWeight"
@@ -360,48 +365,50 @@ const handleSaveClick = () => {
                     :mode="activeMode"
                 />
 
-                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white shadow-sm overflow-hidden">
-                    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+                <BaseCard :padded="false">
+                    <template #header>
                         <div class="flex items-center gap-2">
-                            <Truck class="h-4 w-4 text-[#17a2b8]" />
-                            <h2 class="text-sm font-bold text-[#495057]">Data Truk Belum Timbang 2</h2>
+                            <Truck class="h-4 w-4 text-brand" />
+                            <h2 class="text-sm font-bold text-ink">Data Truk Belum Timbang 2</h2>
                         </div>
-                        <BadgeChip variant="amber">{{ openTransactions.length }} Open</BadgeChip>
-                    </div>
+                    </template>
+                    <template #header-actions>
+                        <BadgeChip variant="warning">{{ openTransactions.length }} Open</BadgeChip>
+                    </template>
                     <div class="max-h-72 overflow-y-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-xs">
-                            <thead class="bg-slate-50 sticky top-0">
+                        <table class="ts-table">
+                            <thead class="sticky top-0">
                                 <tr>
-                                    <th class="px-3 py-2.5 text-left font-bold uppercase text-slate-500">ID Transaksi</th>
-                                    <th class="px-3 py-2.5 text-left font-bold uppercase text-slate-500">Tanggal</th>
-                                    <th class="px-3 py-2.5 text-left font-bold uppercase text-slate-500">No. Polisi</th>
-                                    <th class="px-3 py-2.5 text-left font-bold uppercase text-slate-500">Perusahaan</th>
-                                    <th class="px-3 py-2.5 text-right font-bold uppercase text-slate-500">Berat I</th>
+                                    <th class="text-left">ID Transaksi</th>
+                                    <th class="text-left">Tanggal</th>
+                                    <th class="text-left">No. Polisi</th>
+                                    <th class="text-left">Perusahaan</th>
+                                    <th class="text-right">Berat I</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white">
+                            <tbody>
                                 <tr v-if="openTransactions.length === 0">
-                                    <td colspan="5" class="px-4 py-8 text-center text-slate-400">-- Belum ada data --</td>
+                                    <td colspan="5" class="px-4 py-8 text-center text-ink-subtle">-- Belum ada data --</td>
                                 </tr>
                                 <tr
                                     v-for="row in openTransactions"
                                     :key="row.TransactionID"
                                     @click="selectOpenRow(row)"
                                     :class="[
-                                        'cursor-pointer transition-colors',
-                                        selectedRowId === row.TransactionID ? 'bg-[#e8f6f8] font-semibold' : 'hover:bg-slate-50',
+                                        'cursor-pointer',
+                                        selectedRowId === row.TransactionID ? '!bg-brand-soft font-semibold' : '',
                                     ]"
                                 >
-                                    <td class="px-3 py-2.5 font-mono text-[#138496]">{{ row.TransactionID }}</td>
-                                    <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">{{ row.TransactionDateFormatted }}</td>
-                                    <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ row.TruckNo }}</td>
-                                    <td class="px-3 py-2.5 text-slate-700 truncate max-w-[140px]">{{ row.CompanyName }}</td>
-                                    <td class="px-3 py-2.5 text-right font-mono text-slate-800 whitespace-nowrap">{{ formatKg(row.Gross) }}</td>
+                                    <td class="whitespace-nowrap"><CodeBadge>{{ row.TransactionID }}</CodeBadge></td>
+                                    <td class="text-ink-muted whitespace-nowrap">{{ row.TransactionDateFormatted }}</td>
+                                    <td class="font-bold text-ink-strong whitespace-nowrap">{{ row.TruckNo }}</td>
+                                    <td class="text-ink truncate max-w-[140px]">{{ row.CompanyName }}</td>
+                                    <td class="text-right font-mono text-ink whitespace-nowrap">{{ formatKg(row.Gross) }}</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                </div>
+                </BaseCard>
             </div>
         </div>
 

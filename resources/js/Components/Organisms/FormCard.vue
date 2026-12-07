@@ -1,6 +1,6 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 import FormActions from '@/Components/Molecules/FormActions.vue';
 
 defineProps({
@@ -46,27 +46,28 @@ const emit = defineEmits(['submit', 'cancel']);
 </script>
 
 <template>
-    <div class="rounded-md border border-slate-200 bg-white shadow-2xs">
+    <div class="rounded-md border border-line bg-surface-card shadow-2xs overflow-hidden">
         <div
             v-if="showHeader && (title || $slots['header-actions'] || (showBack && backUrl))"
-            class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5"
+            class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5"
         >
-            <h2 class="text-base font-bold text-[#495057]">{{ title }}</h2>
+            <h2 class="text-sm font-bold text-ink">{{ title }}</h2>
             <div class="flex items-center gap-2">
                 <slot name="header-actions" />
-                <Link
+                <AppButton
                     v-if="showBack && backUrl"
                     :href="backUrl"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    variant="outline"
+                    size="xs"
                 >
                     <ArrowLeft class="h-3.5 w-3.5" />
                     <span>Kembali</span>
-                </Link>
+                </AppButton>
             </div>
         </div>
 
         <form @submit.prevent="emit('submit')">
-            <div class="p-6">
+            <div class="p-5">
                 <slot />
             </div>
 

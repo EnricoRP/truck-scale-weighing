@@ -4,13 +4,13 @@ import { router } from '@inertiajs/vue3';
 import axios from 'axios';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
 import ScaleMonitorCard from '@/Components/Organisms/ScaleMonitorCard.vue';
 import SearchableSelect from '@/Components/Molecules/SearchableSelect.vue';
 import ConfirmDialog from '@/Components/Molecules/ConfirmDialog.vue';
 import InputLabel from '@/Components/Atoms/InputLabel.vue';
 import TextInput from '@/Components/Atoms/TextInput.vue';
-import PrimaryButton from '@/Components/Atoms/PrimaryButton.vue';
-import SecondaryButton from '@/Components/Atoms/SecondaryButton.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 import { useTruckScaleStream } from '@/Composables/useTruckScaleStream';
 import { Save, RotateCcw } from 'lucide-vue-next';
 
@@ -183,92 +183,89 @@ const useLiveForTare = () => {
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div class="lg:col-span-7">
-                <div class="rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm space-y-4">
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                        <div>
-                            <InputLabel value="ID Transaksi" />
-                            <TextInput v-model="transactionId" readonly class="font-mono font-bold text-[#138496]" />
-                        </div>
-                        <div>
-                            <InputLabel value="Tanggal" />
-                            <TextInput v-model="transactionDate" readonly />
-                        </div>
-                        <div>
-                            <InputLabel for-id="TruckNo" value="No. Polisi" required />
-                            <TextInput id="TruckNo" v-model="truckNo" @input="truckNo = truckNo.toUpperCase()" class="uppercase font-bold" />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <InputLabel value="Nama Perusahaan" required />
-                            <SearchableSelect v-model="companyId" :options="companies" />
-                        </div>
-                        <div>
-                            <InputLabel value="Nama Material" required />
-                            <SearchableSelect v-model="materialId" :options="materials" />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <InputLabel for-id="DriverName" value="Nama Driver" required />
-                            <TextInput id="DriverName" v-model="driverName" />
-                        </div>
-                        <div>
-                            <InputLabel for-id="Remark1" value="Keterangan" />
-                            <TextInput id="Remark1" v-model="remark1" />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-3">
-                        <div>
-                            <div class="flex items-center justify-between">
-                                <InputLabel for-id="Gross" value="Berat 1 (Kg)" />
-                                <button type="button" @click="useLiveForGross" class="text-[11px] font-semibold text-[#17a2b8] hover:underline mb-1">Ambil PLC</button>
+                <BaseCard>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <div>
+                                <InputLabel value="ID Transaksi" />
+                                <TextInput v-model="transactionId" readonly class="font-mono font-bold text-brand-ink" />
                             </div>
-                            <TextInput id="Gross" type="number" step="0.1" v-model="gross" @input="recalcFromWeights" class="font-mono font-bold" />
-                        </div>
-                        <div>
-                            <div class="flex items-center justify-between">
-                                <InputLabel for-id="Tare" value="Berat 2 (Kg)" />
-                                <button type="button" @click="useLiveForTare" class="text-[11px] font-semibold text-[#17a2b8] hover:underline mb-1">Ambil PLC</button>
+                            <div>
+                                <InputLabel value="Tanggal" />
+                                <TextInput v-model="transactionDate" readonly />
                             </div>
-                            <TextInput id="Tare" type="number" step="0.1" v-model="tare" @input="recalcFromWeights" class="font-mono font-bold" />
+                            <div>
+                                <InputLabel for-id="TruckNo" value="No. Polisi" required />
+                                <TextInput id="TruckNo" v-model="truckNo" @input="truckNo = truckNo.toUpperCase()" class="uppercase font-bold" />
+                            </div>
                         </div>
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <InputLabel value="Nama Perusahaan" required />
+                                <SearchableSelect v-model="companyId" :options="companies" />
+                            </div>
+                            <div>
+                                <InputLabel value="Nama Material" required />
+                                <SearchableSelect v-model="materialId" :options="materials" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <InputLabel for-id="DriverName" value="Nama Driver" required />
+                                <TextInput id="DriverName" v-model="driverName" />
+                            </div>
+                            <div>
+                                <InputLabel for-id="Remark1" value="Keterangan" />
+                                <TextInput id="Remark1" v-model="remark1" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 border-t border-line pt-4 sm:grid-cols-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <InputLabel for-id="Gross" value="Berat 1 (Kg)" class="!mb-0" />
+                                    <AppButton variant="link" size="xs" @click="useLiveForGross">Ambil PLC</AppButton>
+                                </div>
+                                <TextInput id="Gross" type="number" step="0.1" v-model="gross" @input="recalcFromWeights" class="font-mono font-bold" />
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <InputLabel for-id="Tare" value="Berat 2 (Kg)" class="!mb-0" />
+                                    <AppButton variant="link" size="xs" @click="useLiveForTare">Ambil PLC</AppButton>
+                                </div>
+                                <TextInput id="Tare" type="number" step="0.1" v-model="tare" @input="recalcFromWeights" class="font-mono font-bold" />
+                            </div>
+                            <div>
+                                <InputLabel for-id="Nett" value="Berat Netto (Kg)" />
+                                <TextInput id="Nett" type="number" step="0.1" v-model="nett" @input="recalcFromNett" class="font-mono font-bold text-brand-ink" />
+                            </div>
+                        </div>
+
                         <div>
-                            <InputLabel for-id="Nett" value="Berat Netto (Kg)" />
-                            <TextInput id="Nett" type="number" step="0.1" v-model="nett" @input="recalcFromNett" class="font-mono font-bold text-[#138496]" />
+                            <InputLabel for-id="EditReason" value="Alasan Edit / Koreksi" required />
+                            <TextInput id="EditReason" v-model="editReason" placeholder="Tuliskan alasan koreksi data..." />
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-2.5 border-t border-line pt-4">
+                            <AppButton :href="route('weighing.editList')" variant="outline" size="sm">
+                                <RotateCcw class="h-3.5 w-3.5" />
+                                <span>Kembali</span>
+                            </AppButton>
+                            <AppButton variant="secondary" size="sm" :disabled="isSaving" @click="handleAction('weighing_note')">
+                                <Save class="h-3.5 w-3.5" />
+                                <span>Simpan Ket.</span>
+                            </AppButton>
+                            <AppButton variant="success" size="sm" :processing="isSaving" @click="handleAction('weighing1')">
+                                <span>Timbang Masuk</span>
+                            </AppButton>
+                            <AppButton variant="primary" size="sm" :processing="isSaving" @click="handleAction('weighing2')">
+                                <span>Timbang Keluar</span>
+                            </AppButton>
                         </div>
                     </div>
-
-                    <div>
-                        <InputLabel for-id="EditReason" value="Alasan Edit / Koreksi" required />
-                        <TextInput id="EditReason" v-model="editReason" placeholder="Tuliskan alasan koreksi data..." />
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
-                        <SecondaryButton @click="router.visit(route('weighing.editList'))">
-                            <RotateCcw class="h-4 w-4" />
-                            <span>Kembali</span>
-                        </SecondaryButton>
-                        <button
-                            type="button"
-                            :disabled="isSaving"
-                            @click="handleAction('weighing_note')"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#868e96] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#727b84] disabled:opacity-50"
-                        >
-                            <Save class="h-3.5 w-3.5" />
-                            <span>Simpan Ket.</span>
-                        </button>
-                        <PrimaryButton variant="success" :processing="isSaving" @click="handleAction('weighing1')">
-                            <span>Timbang Masuk</span>
-                        </PrimaryButton>
-                        <PrimaryButton variant="primary" :processing="isSaving" @click="handleAction('weighing2')">
-                            <span>Timbang Keluar</span>
-                        </PrimaryButton>
-                    </div>
-                </div>
+                </BaseCard>
             </div>
 
             <div class="lg:col-span-5">

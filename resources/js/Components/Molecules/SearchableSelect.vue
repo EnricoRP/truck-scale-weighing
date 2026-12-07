@@ -84,45 +84,45 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             :disabled="disabled"
             @click="toggleOpen"
             :class="[
-                'flex w-full items-center justify-between rounded-lg border bg-white px-3.5 py-2 text-left text-sm shadow-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100',
+                'flex w-full items-center justify-between rounded-md border bg-surface-card px-3 py-2 text-left text-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-surface-hover',
                 invalid
-                    ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                    : 'border-slate-300 focus:border-[#17a2b8] focus:ring-[#17a2b8]/20',
+                    ? 'border-danger focus:border-danger focus:ring-danger/20'
+                    : 'border-line-strong focus:border-brand focus:ring-brand/20',
             ]"
         >
-            <span :class="selectedOption ? 'text-slate-900 font-medium truncate' : 'text-slate-400 truncate'">
+            <span :class="selectedOption ? 'text-ink-strong font-medium truncate' : 'text-ink-subtle truncate'">
                 {{ selectedOption ? selectedOption.label : placeholder }}
             </span>
             <span class="flex items-center gap-1 ml-2 shrink-0">
                 <X
                     v-if="allowClear && selectedOption && !disabled"
-                    class="h-3.5 w-3.5 text-slate-400 hover:text-slate-700"
+                    class="h-3.5 w-3.5 text-ink-subtle hover:text-ink"
                     @click.stop="selectOption('')"
                 />
-                <ChevronDown class="h-4 w-4 text-slate-400 transition-transform" :class="{ 'rotate-180': isOpen }" />
+                <ChevronDown class="h-4 w-4 text-ink-subtle transition-transform" :class="{ 'rotate-180': isOpen }" />
             </span>
         </button>
 
         <div
             v-if="isOpen"
-            class="absolute z-40 mt-1.5 w-full rounded-xl border border-slate-200 bg-white shadow-lg ring-1 ring-black/5"
+            class="absolute z-40 mt-1.5 w-full rounded-md border border-line bg-surface-card shadow-lg ring-1 ring-black/5"
         >
-            <div class="border-b border-slate-100 p-2">
+            <div class="border-b border-line p-2">
                 <div class="relative">
-                    <Search class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <Search class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-subtle" />
                     <input
                         ref="searchRef"
                         v-model="query"
                         type="text"
                         placeholder="Ketik untuk mencari..."
-                        class="block w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:bg-white focus:outline-none"
+                        class="block w-full rounded border border-line bg-surface-subtle py-1.5 pl-8 pr-2.5 text-xs text-ink-strong focus:border-brand focus:bg-surface-card focus:outline-none"
                     />
                 </div>
             </div>
             <ul class="max-h-56 overflow-y-auto py-1 text-sm">
                 <li
                     v-if="filteredOptions.length === 0"
-                    class="px-3.5 py-2 text-xs text-slate-400 text-center"
+                    class="px-3.5 py-2 text-xs text-ink-subtle text-center"
                 >
                     Tidak ada hasil cocok
                 </li>
@@ -133,8 +133,8 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     :class="[
                         'cursor-pointer px-3.5 py-2 text-sm transition-colors',
                         String(opt.value) === String(modelValue)
-                            ? 'bg-[#e8f6f8] font-semibold text-[#138496]'
-                            : 'text-slate-700 hover:bg-slate-100',
+                            ? 'bg-brand-soft font-semibold text-brand-ink'
+                            : 'text-ink hover:bg-surface-hover',
                     ]"
                 >
                     {{ opt.label }}

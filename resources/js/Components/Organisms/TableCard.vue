@@ -15,7 +15,7 @@ const props = defineProps({
     },
     totalLabel: {
         type: String,
-        default: 'data',
+        default: 'Data',
     },
     search: {
         type: String,
@@ -81,13 +81,13 @@ const handlePerPageChange = (val) => {
 </script>
 
 <template>
-    <div class="rounded-md border border-slate-200 bg-white shadow-2xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
+    <div class="rounded-md border border-line bg-surface-card shadow-2xs overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
             <div class="flex flex-wrap items-center gap-2.5">
-                <h2 v-if="title" class="text-[15px] font-bold text-[#495057]">{{ title }}</h2>
+                <h2 v-if="title" class="text-[15px] font-bold text-ink">{{ title }}</h2>
                 <span
                     v-if="computedTotal !== null"
-                    class="inline-flex items-center rounded bg-[#17a2b8] px-2 py-0.5 text-xs font-semibold text-white"
+                    class="inline-flex items-center rounded bg-brand px-2 py-0.5 text-xs font-semibold text-white"
                 >
                     Total: {{ computedTotal }} {{ totalLabel }}
                 </span>
@@ -110,10 +110,10 @@ const handlePerPageChange = (val) => {
         <div class="relative overflow-x-auto">
             <div
                 v-if="isFetching"
-                class="absolute inset-0 z-10 flex items-center justify-center bg-white/75 backdrop-blur-xs"
+                class="absolute inset-0 z-10 flex items-center justify-center bg-surface-card/75 backdrop-blur-xs"
             >
-                <div class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
-                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#17a2b8] border-t-transparent" />
+                <div class="flex items-center gap-2 rounded-md border border-line bg-surface-card px-4 py-2 text-xs font-semibold text-ink shadow-sm">
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-brand border-t-transparent" />
                     <span>Memuat data...</span>
                 </div>
             </div>

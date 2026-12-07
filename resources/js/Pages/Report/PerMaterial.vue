@@ -2,10 +2,16 @@
 import { ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import PageHeader from '@/Components/Molecules/PageHeader.vue';
-import TableCard from '@/Components/Organisms/TableCard.vue';
-import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import AppButton from '@/Components/Atoms/AppButton.vue';
 import BadgeChip from '@/Components/Atoms/BadgeChip.vue';
+import CodeBadge from '@/Components/Atoms/CodeBadge.vue';
+import InputLabel from '@/Components/Atoms/InputLabel.vue';
+import SelectInput from '@/Components/Atoms/SelectInput.vue';
+import TextInput from '@/Components/Atoms/TextInput.vue';
+import BaseCard from '@/Components/Molecules/BaseCard.vue';
+import PageHeader from '@/Components/Molecules/PageHeader.vue';
+import TableEmptyRow from '@/Components/Molecules/TableEmptyRow.vue';
+import TableCard from '@/Components/Organisms/TableCard.vue';
 import { formatKg } from '@/Utils/numberFormat';
 import { Download, Search } from 'lucide-vue-next';
 
@@ -73,39 +79,34 @@ const exportExcel = () => {
             ]"
         />
 
-        <div class="mb-5 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-5 shadow-sm">
+        <BaseCard class="mb-4">
             <form @submit.prevent="applyFilter" class="grid grid-cols-1 gap-4 md:grid-cols-12 items-end">
                 <div class="md:col-span-5">
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Pilih Material (Ctrl+Klik untuk multi)</label>
-                    <select
-                        v-model="selectedMaterials"
-                        multiple
-                        size="3"
-                        class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-[#17a2b8] focus:outline-none"
-                    >
+                    <InputLabel value="Pilih Material (Ctrl+Klik untuk multi)" />
+                    <SelectInput v-model="selectedMaterials" :multiple="true" :size="3" control-size="sm">
                         <option v-for="m in materials" :key="m.value" :value="m.value">{{ m.label }}</option>
-                    </select>
+                    </SelectInput>
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Tanggal Mulai</label>
-                    <input type="date" v-model="dateStart" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                    <InputLabel value="Tanggal Mulai" />
+                    <TextInput type="date" v-model="dateStart" control-size="sm" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Tanggal Akhir</label>
-                    <input type="date" v-model="dateEnd" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                    <InputLabel value="Tanggal Akhir" />
+                    <TextInput type="date" v-model="dateEnd" control-size="sm" />
                 </div>
                 <div class="md:col-span-3 flex gap-2">
-                    <button type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#467fcf] px-3 py-2 text-xs font-semibold text-white hover:bg-[#316cbe]">
+                    <AppButton type="submit" variant="primary" size="sm" class="flex-1">
                         <Search class="h-3.5 w-3.5" />
                         <span>Cari</span>
-                    </button>
-                    <button type="button" @click="exportExcel" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#5eba00] px-3 py-2 text-xs font-semibold text-white hover:bg-[#4b9400]">
+                    </AppButton>
+                    <AppButton variant="success" size="sm" class="flex-1" @click="exportExcel">
                         <Download class="h-3.5 w-3.5" />
                         <span>Excel</span>
-                    </button>
+                    </AppButton>
                 </div>
             </form>
-        </div>
+        </BaseCard>
 
         <TableCard
             title="Hasil Laporan"
@@ -117,37 +118,37 @@ const exportExcel = () => {
             @change-per-page="applyFilter"
         >
             <template #summary>
-                <BadgeChip variant="emerald">Total Netto: {{ formatKg(totalNetto) }} Kg</BadgeChip>
+                <BadgeChip variant="success">Total Netto: {{ formatKg(totalNetto) }} Kg</BadgeChip>
             </template>
 
-            <table class="min-w-full divide-y divide-slate-200 text-xs">
-                <thead class="bg-slate-50">
+            <table class="ts-table">
+                <thead>
                     <tr>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">No</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">No Transaksi</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Masuk</th>
-                        <th class="px-3 py-3 text-center font-bold uppercase text-slate-500">Keluar</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">No Polisi</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Perusahaan</th>
-                        <th class="px-3 py-3 text-left font-bold uppercase text-slate-500">Material</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Berat 1</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Berat 2</th>
-                        <th class="px-3 py-3 text-right font-bold uppercase text-slate-500">Netto</th>
+                        <th class="text-center">No</th>
+                        <th class="text-center">No Transaksi</th>
+                        <th class="text-center">Masuk</th>
+                        <th class="text-center">Keluar</th>
+                        <th class="text-left">No Polisi</th>
+                        <th class="text-left">Perusahaan</th>
+                        <th class="text-left">Material</th>
+                        <th class="text-right">Berat 1</th>
+                        <th class="text-right">Berat 2</th>
+                        <th class="text-right">Netto</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody>
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="10" />
-                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID" class="hover:bg-slate-50/70">
-                        <td class="px-3 py-2.5 text-center text-slate-500">{{ (data.from || 1) + idx }}</td>
-                        <td class="px-3 py-2.5 text-center font-mono font-semibold text-[#138496] whitespace-nowrap">{{ item.TransactionID }}</td>
-                        <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDate }}</td>
-                        <td class="px-3 py-2.5 text-center text-slate-600 whitespace-nowrap">{{ item.TransactionDateOut }}</td>
-                        <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ item.TruckNo }}</td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.CompanyName || '[deleted]' }}</td>
-                        <td class="px-3 py-2.5 text-slate-700 whitespace-nowrap">{{ item.MaterialName || '[deleted]' }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Gross) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono">{{ formatKg(item.Tare) }}</td>
-                        <td class="px-3 py-2.5 text-right font-mono font-bold text-[#138496]">{{ formatKg(item.Nett) }}</td>
+                    <tr v-for="(item, idx) in data.data" :key="item.TransactionID">
+                        <td class="text-center text-ink-muted">{{ (data.from || 1) + idx }}</td>
+                        <td class="text-center whitespace-nowrap"><CodeBadge>{{ item.TransactionID }}</CodeBadge></td>
+                        <td class="text-center text-ink-muted whitespace-nowrap">{{ item.TransactionDate }}</td>
+                        <td class="text-center text-ink-muted whitespace-nowrap">{{ item.TransactionDateOut }}</td>
+                        <td class="font-bold text-ink-strong whitespace-nowrap">{{ item.TruckNo }}</td>
+                        <td class="text-ink whitespace-nowrap">{{ item.CompanyName || '[deleted]' }}</td>
+                        <td class="text-ink whitespace-nowrap">{{ item.MaterialName || '[deleted]' }}</td>
+                        <td class="text-right font-mono">{{ formatKg(item.Gross) }}</td>
+                        <td class="text-right font-mono">{{ formatKg(item.Tare) }}</td>
+                        <td class="text-right font-mono font-bold text-brand-ink">{{ formatKg(item.Nett) }}</td>
                     </tr>
                 </tbody>
             </table>

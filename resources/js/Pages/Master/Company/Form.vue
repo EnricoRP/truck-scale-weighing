@@ -6,6 +6,7 @@ import FormCard from '@/Components/Organisms/FormCard.vue';
 import InputLabel from '@/Components/Atoms/InputLabel.vue';
 import TextInput from '@/Components/Atoms/TextInput.vue';
 import InputError from '@/Components/Atoms/InputError.vue';
+import TextareaInput from '@/Components/Atoms/TextareaInput.vue';
 
 const props = defineProps({
     isEdit: {
@@ -76,12 +77,12 @@ const submit = () => {
 
                 <div class="sm:col-span-2">
                     <InputLabel for-id="CompanyAddress" value="Alamat Perusahaan" />
-                    <textarea
+                    <TextareaInput
                         id="CompanyAddress"
                         v-model="form.CompanyAddress"
-                        rows="3"
+                        :rows="3"
+                        :invalid="Boolean(form.errors.CompanyAddress)"
                         placeholder="Alamat lengkap perusahaan"
-                        class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
                     />
                     <InputError :message="form.errors.CompanyAddress" />
                 </div>
