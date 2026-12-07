@@ -6,7 +6,10 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HostController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\ScaleCommunicationController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WeighingAdjustmentController;
+use App\Http\Controllers\WeighingTransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +26,28 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/home', [HomeController::class, 'index'])->name('home.2');
     Route::get('/activity', [ActivityController::class, 'index'])->name('home.activity');
+
+    // Weighing Transactions & Scale Communication (Semua Level)
+    Route::prefix('weighing')->group(function () {
+        Route::get('/', [WeighingTransactionController::class, 'index'])->name('weighing');
+        Route::get('/2', [WeighingTransactionController::class, 'indexTwo'])->name('weighing.2');
+        Route::post('/store', [WeighingTransactionController::class, 'store'])->name('weighing.store');
+        Route::post('/show', [WeighingTransactionController::class, 'show'])->name('weighing.show');
+        Route::post('/show-by-trucknum', [WeighingTransactionController::class, 'showByTruckNum'])->name('weighing.showByTruckNum');
+        Route::post('/check-by-trucknum', [WeighingTransactionController::class, 'checkByTruckNum'])->name('weighing.checkByTruckNum');
+        Route::post('/destroy', [WeighingAdjustmentController::class, 'destroy'])->name('weighing.destroy');
+        Route::post('/find-company', [WeighingTransactionController::class, 'findCompany'])->name('weighing.findCompany');
+        Route::post('/find-material', [WeighingTransactionController::class, 'findMaterial'])->name('weighing.findMaterial');
+        Route::get('/get-not-complete', [WeighingTransactionController::class, 'getNotComplete'])->name('weighing.getNotComplete');
+        Route::post('/get-weight', [ScaleCommunicationController::class, 'getWeight'])->name('weighing.getWeight');
+        Route::match(['get', 'post'], '/edit-list', [WeighingAdjustmentController::class, 'editList'])->name('weighing.editList');
+        Route::get('/create', [WeighingTransactionController::class, 'create'])->name('weighing.create');
+        Route::post('/createstore', [WeighingTransactionController::class, 'createStore'])->name('weighing.createStore');
+        Route::match(['get', 'post'], '/edit/{transactionId?}', [WeighingAdjustmentController::class, 'edit'])->name('weighing.edit');
+        Route::post('/edit-store', [WeighingAdjustmentController::class, 'editStore'])->name('weighing.editStore');
+        Route::post('/edit-cancel-weighing-2', [WeighingAdjustmentController::class, 'editCancelWeighing2'])->name('weighing.editCancelWeighing2');
+        Route::get('/get-weighing-data', [WeighingTransactionController::class, 'getWeighingData'])->name('weighing.getWeighingData');
+    });
 
     // User Management & Password
     Route::prefix('user')->group(function () {
