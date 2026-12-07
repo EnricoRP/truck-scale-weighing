@@ -79,7 +79,7 @@ const logout = () => {
 
         <!-- Single-Row Top Navbar (Molten Layout + Legacy Cyan Theme) -->
         <header class="no-print sticky top-0 z-30 bg-[#17a2b8] text-white border-b border-[#138496] shadow-sm">
-            <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+            <div class="cmwi-container">
                 <div class="flex h-14 items-center justify-between gap-4">
                     <!-- Left: Brand + Inline Desktop Nav -->
                     <div class="flex items-center gap-5">
@@ -434,8 +434,8 @@ const logout = () => {
         </header>
 
         <!-- Main Content -->
-        <main class="flex-1 py-6">
-            <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <main class="flex-1 py-5">
+            <div class="cmwi-container">
                 <!-- Flash Messages -->
                 <div v-if="flash.success" class="no-print mb-4 flex items-center gap-2.5 rounded-xl border border-[#5eba00]/30 bg-[#f0f9e8] px-4 py-3 text-sm font-medium text-[#3b7500]">
                     <CheckCircle2 class="h-5 w-5 shrink-0 text-[#5eba00]" />
@@ -459,8 +459,11 @@ const logout = () => {
         </main>
 
         <!-- Footer -->
-        <footer class="no-print border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-            &copy; {{ new Date().getFullYear() }} PT. Central Motor Wheel Indonesia — Truck Scale Weighing System
+        <footer class="no-print mt-auto border-t border-slate-200 bg-white py-3.5 text-xs text-slate-500">
+            <div class="cmwi-container flex flex-wrap items-center justify-between gap-2">
+                <span>Copyright &copy; {{ new Date().getFullYear() }} PT. Central Motor Wheel Indonesia</span>
+                <span>Truck Scale Weighing System</span>
+            </div>
         </footer>
     </div>
 </template>

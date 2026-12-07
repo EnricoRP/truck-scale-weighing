@@ -8,6 +8,33 @@
     }
 }
 
+/* Container width matched identically to molten-weighing (.main-wrapper.container) */
+.cmwi-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+@media (min-width: 768px) {
+    .cmwi-container {
+        max-width: 864px;
+    }
+}
+
+@media (min-width: 992px) {
+    .cmwi-container {
+        max-width: 1150px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .cmwi-container {
+        max-width: 1380px;
+    }
+}
+
 @media print {
     .no-print {
         display: none !important;
