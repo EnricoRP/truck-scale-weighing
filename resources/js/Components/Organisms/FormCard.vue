@@ -46,10 +46,10 @@ const emit = defineEmits(['submit', 'cancel']);
 </script>
 
 <template>
-    <div class="rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white shadow-sm">
+    <div class="rounded-md border border-slate-200 bg-white shadow-2xs">
         <div
             v-if="showHeader && (title || $slots['header-actions'] || (showBack && backUrl))"
-            class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4"
+            class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5"
         >
             <h2 class="text-base font-bold text-[#495057]">{{ title }}</h2>
             <div class="flex items-center gap-2">

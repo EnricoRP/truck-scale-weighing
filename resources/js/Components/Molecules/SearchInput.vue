@@ -37,7 +37,7 @@ const clear = () => {
             :placeholder="placeholder"
             @input="onInput"
             @keyup.enter="emit('search', modelValue)"
-            class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-8 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#17a2b8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
+            class="block w-full rounded-full border border-slate-300 bg-white py-1.5 pl-9 pr-8 text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-[#17a2b8] focus:outline-none focus:ring-2 focus:ring-[#17a2b8]/20"
         />
         <button
             v-if="modelValue"

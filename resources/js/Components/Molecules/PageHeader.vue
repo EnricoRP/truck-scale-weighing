@@ -1,6 +1,5 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import { ChevronRight } from 'lucide-vue-next';
 
 defineProps({
     title: {
@@ -19,17 +18,17 @@ defineProps({
 </script>
 
 <template>
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white px-5 py-4 shadow-sm">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white px-5 py-3.5 shadow-2xs">
         <div>
-            <h1 class="text-xl font-bold tracking-tight text-[#495057]">{{ title }}</h1>
-            <nav v-if="breadcrumbs && breadcrumbs.length > 0" aria-label="Breadcrumb" class="mt-1">
-                <ol class="flex flex-wrap items-center gap-1.5 text-xs">
+            <h1 class="text-lg font-bold tracking-tight text-[#495057]">{{ title }}</h1>
+            <nav v-if="breadcrumbs && breadcrumbs.length > 0" aria-label="Breadcrumb" class="mt-0.5">
+                <ol class="flex flex-wrap items-center gap-1.5 text-[13px]">
                     <li
                         v-for="(crumb, index) in breadcrumbs"
                         :key="index"
                         class="inline-flex items-center gap-1.5"
                     >
-                        <ChevronRight v-if="index > 0" class="h-3.5 w-3.5 text-slate-400" />
+                        <span v-if="index > 0" class="text-slate-400">/</span>
                         <Link
                             v-if="crumb.url && !crumb.active && index !== breadcrumbs.length - 1"
                             :href="crumb.url"
@@ -44,7 +43,7 @@ defineProps({
             <p v-if="description" class="mt-1 text-xs text-slate-500">{{ description }}</p>
         </div>
 
-        <div v-if="$slots.actions || $slots.default" class="flex flex-wrap items-center gap-2">
+        <div v-if="$slots.actions || $slots.default" class="flex flex-wrap items-center gap-2 ml-auto">
             <slot name="actions">
                 <slot />
             </slot>

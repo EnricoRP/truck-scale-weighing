@@ -39,7 +39,7 @@ defineEmits(['view', 'edit', 'delete']);
         <Link
             v-if="showView && viewUrl"
             :href="viewUrl"
-            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            class="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
             title="Detail"
         >
             <Eye class="h-3.5 w-3.5 text-slate-500" />
@@ -50,7 +50,7 @@ defineEmits(['view', 'edit', 'delete']);
             <Link
                 v-if="editUrl"
                 :href="editUrl"
-                class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100"
+                class="inline-flex items-center gap-1 rounded border border-amber-400 bg-white px-2.5 py-1 text-xs font-medium text-amber-600 hover:bg-amber-50"
                 title="Edit Data"
             >
                 <Pencil class="h-3.5 w-3.5" />
@@ -61,7 +61,7 @@ defineEmits(['view', 'edit', 'delete']);
                 type="button"
                 :disabled="disabled"
                 @click="$emit('edit')"
-                class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100 disabled:opacity-50"
+                class="inline-flex items-center gap-1 rounded border border-amber-400 bg-white px-2.5 py-1 text-xs font-medium text-amber-600 hover:bg-amber-50 disabled:opacity-50"
                 title="Edit Data"
             >
                 <Pencil class="h-3.5 w-3.5" />
@@ -74,7 +74,7 @@ defineEmits(['view', 'edit', 'delete']);
             type="button"
             :disabled="disabled"
             @click="$emit('delete')"
-            class="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+            class="inline-flex items-center gap-1 rounded border border-rose-400 bg-white px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-50"
             title="Hapus Data"
         >
             <Trash2 class="h-3.5 w-3.5" />

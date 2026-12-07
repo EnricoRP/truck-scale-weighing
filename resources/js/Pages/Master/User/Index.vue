@@ -77,6 +77,8 @@ const confirmReset = () => {
 
         <TableCard
             title="Daftar Pengguna"
+            :total="data.meta?.total ?? data.total ?? data.data?.length ?? 0"
+            total-label="Data"
             v-model:search="search"
             search-placeholder="Cari nama atau username..."
             v-model:per-page="perPage"
@@ -87,31 +89,31 @@ const confirmReset = () => {
             <template #actions>
                 <Link
                     :href="route('user.create')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#467fcf] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#316cbe]"
+                    class="inline-flex items-center gap-1.5 rounded bg-[#467fcf] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#316cbe]"
                 >
-                    <Plus class="h-4 w-4" />
+                    <Plus class="h-3.5 w-3.5" />
                     <span>Tambah User</span>
                 </Link>
             </template>
 
-            <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-[13px]">
                 <thead class="bg-slate-50">
                     <tr>
-                        <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">Nama User</th>
-                        <th scope="col" class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Level</th>
-                        <th scope="col" class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Username</th>
-                        <th scope="col" class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Aksi</th>
+                        <th scope="col" class="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-600">Nama User</th>
+                        <th scope="col" class="px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-600">Level</th>
+                        <th scope="col" class="px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-600">Username</th>
+                        <th scope="col" class="px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-600">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 bg-white">
                     <TableEmptyRow v-if="!data.data || data.data.length === 0" :colspan="4" />
-                    <tr v-for="item in data.data" :key="item.id" class="hover:bg-slate-50/70">
-                        <td class="px-4 py-3 font-semibold text-slate-900">{{ item.name }}</td>
-                        <td class="px-4 py-3 text-center">
+                    <tr v-for="item in data.data" :key="item.id" class="odd:bg-white even:bg-slate-50/60 hover:bg-slate-100/70">
+                        <td class="px-4 py-2.5 font-semibold text-[#495057]">{{ item.name }}</td>
+                        <td class="px-4 py-2.5 text-center">
                             <BadgeChip :variant="roleVariant(item.user_level)">{{ item.role_label }}</BadgeChip>
                         </td>
-                        <td class="px-4 py-3 text-center font-mono text-xs text-slate-700">{{ item.email }}</td>
-                        <td class="px-4 py-3 text-center">
+                        <td class="px-4 py-2.5 text-center font-mono text-xs text-slate-700">{{ item.email }}</td>
+                        <td class="px-4 py-2.5 text-center">
                             <TableActionButtons
                                 :edit-url="route('user.create', item.id)"
                                 @delete="deleteTarget = item"
@@ -120,7 +122,7 @@ const confirmReset = () => {
                                     <button
                                         type="button"
                                         @click="resetTarget = item"
-                                        class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                                        class="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                                         title="Reset Password sama dengan username"
                                     >
                                         <RotateCcw class="h-3.5 w-3.5 text-slate-500" />

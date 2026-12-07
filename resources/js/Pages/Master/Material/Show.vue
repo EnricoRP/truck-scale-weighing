@@ -40,7 +40,7 @@ defineProps({
             </template>
         </PageHeader>
 
-        <div class="rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#17a2b8] bg-white p-6 shadow-sm">
+        <div class="rounded-md border border-slate-200 bg-white p-6 shadow-2xs">
             <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">ID Material</dt>
